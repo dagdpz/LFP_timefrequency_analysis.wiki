@@ -59,4 +59,27 @@ Function to mark noisy LFP trails for all analysed sites in a session
 
 [states_lfp, noisy_trials] = lfp_tfa_reject_noisy_trials(states_lfp, lfp_tfa_cfg.noise);
 
+Inputs: 
+  * states_lfp: structure of size (1, nsites) containing LFP data and time frequency histograms of successful trials. 
+  * lfp_tfa_cfg.noise: structure containing configurations for noise detection criteria
+
+Outputs:
+  * states_lfp: same structure as input, but with an additional field 'noisy' under field 'trials' which indicates if the trial is noisy (1) or not noisy(0)
+
+Four different noise rejection criteria are used: 
+
+1. A trial is marked noisy if atleast lfp_tfa_cfg.noise.amp_N consecutive raw LFP samples are beyond a threshold. The threshold is calculated from the mean and standard deviation of raw LFP data across all trial periods for a site. 
+
+Raw LFP threshold = mean +/- (lfp_tfa_cfg.noise.amp_thr * std)
+
+2. A trial is marked noisy if the standard deviation of LFP samples within the trial is more than lfp_tfa_cfg.noise.std_thr times standard deviation of LFP samples across all trials. 
+
+3. A trial is marked noisy if atleast lfp_tfa_cfg.noise.diff_N consecutive LFP derivative samples are beyond a threshold. The threshold is calculated from the mean and standard deviation of LFP derivative across all trial periods for a site. 
+
+LFP derivative threshold = mean +/- (lfp_tfa_cfg.noise.diff_thr * std)
+
+4. A trial is marked noisy if at any time bin of the LFP spectrogram, more than 50% of frequency bins have power beyond a threshold. The threshold is calculated from the mean and standard deviation of LFP power for each freq bin across all trials. 
+
+LFP power threshold = mean + lfp_tfa_cfg.noise.pow_thr * std
+
 ## Data Structures

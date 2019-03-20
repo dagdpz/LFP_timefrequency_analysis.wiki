@@ -6,22 +6,22 @@ This document walks through the time frequency analysis pipeline for LFP. It foc
 
 ## Process flow
 
-### Main file: lfp_tfa_mainscript.m 
+### Main file: `lfp_tfa_mainscript.m`
 
 Read, process and analyse LFP data for one session using time frequency spectrograms for specified conditions and 4 hand-space tunings. 
 
 1. User selects the folder with LFP data (.mat file with processed LFP from Lukas' pipeline, example: Y:\Projects\PPC_pulv_eye_hand\ephys\MIP_dPul_inj_working_post_sfn\sites_Linus_20170622.mat)
 2. Folder to save the results is created in the same folder as the data file
-3. Info about states (all_states.mat) is loaded
-4. Indicate the number of sites (maxsites). Set to inf to analyse all sites of a session. 
+3. Info about states (`all_states.mat`) is loaded
+4. Indicate the number of sites (`maxsites`). Set to inf to analyse all sites of a session. 
 5. Read processed LFP 
-  * Function call (lfp_tfa_read_LFP) to read the processed LFP from the data folder and calculate trial-wise time frequency spectrograms. 
+  * Function call (`lfp_tfa_read_LFP`) to read the processed LFP from the data folder and calculate trial-wise time frequency spectrograms. 
 6. Reject noisy LFP trials
-  * Configure noise rejection settings - cfg_noise
-  * Function call (lfp_tfa_reject_noisy_trials) to mark noisy LFP trails for all analysed sites in a session
+  * Configure noise rejection settings - `cfg_noise`
+  * Function call (`lfp_tfa_reject_noisy_trials`) to mark noisy LFP trails for all analysed sites in a session
 7. Compute LFP baseline power for each site
-  * Configure baseline calculation settings - cfg_tfs
-  * Function call (lfp_tfa_compute_baseline) to compute mean and standard deviation of LFP spectral power during baseline period for each site
-8. Plot average time frequency response and evoked LFP response for different conditions for eacj site and average across sites. 
-  * Configure plot settings - cfg_condition, cfg_baseline, analyse_states
+  * Configure baseline calculation settings - `cfg_tfs`
+  * Function call (`lfp_tfa_compute_baseline`) to compute mean and standard deviation of LFP spectral power during baseline period for each site
+8. Plot average time frequency response and evoked LFP response for different conditions for each site and average across sites. 
+  * Configure plot settings - `cfg_condition`, cfg_baseline, analyse_states
   * Function call (lfp_tfa_compute_plot_tfr) to compute the average time frequency response and evoked LFP response for each site for given conditions and plot site average and average across sites

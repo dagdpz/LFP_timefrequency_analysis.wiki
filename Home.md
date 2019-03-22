@@ -175,5 +175,37 @@ states_lfp.trials
 * baseline_mean: (1xN_freqbins double) array containing mean LFP power for each frequency bin during the baseline period. 
 * baseline_std: (1xN_freqbins double) array containing standard deviation of LFP power for each frequency bin during the baseline period. 
 
-### 
+### baseline
+
+Structure which stores LFP power during baseline period
+
+Fields: 
+
+* mean: (1xN_freqbins double) array containing mean LFP power for each frequency bin during the baseline period. 
+* std: (1xN_freqbins double) array containing standard deviation of LFP power for each frequency bin during the baseline period. 
+* cfg: (1x1 struct) configuration used for LFP power calculation during baseline. 
+
+### cond_based_tfs
+
+(1xN_conditions struct): Structure which saves the LFP spectrogram averages and average evoked LFP response for different trial conditions over different sites and average across sites
+
+N_conditions = number of conditions
+
+Here conditions are defined by combinations of the following information:
+1. Hemispace from which the LFP is recorded (left/right)
+2. Type of trial (choice/instructed)
+3. Block number of LFP data
+4. Whether the monkey was inactivated or not during the experiment
+
+Fields:
+
+* sites: (1 x N_sites struct) structure containing site wise average of condition-based spectrograms and evoked LFP responses
+  * tfs_avg_sites: (N_analyzedstates x 4 struct) Spectrogram average for four hand-space tunings for analysed states. 
+  * ntrials (1x4 double) number of trials for each hand-space tuning for this site
+  * site_ID: (string) site identifier
+  * session: (string) session name
+  * site_evoked_lfp: (N_analyzedstates x 4 struct) Evoked LFP average for four hand-space tunings for analysed states.
+  
+
+
 

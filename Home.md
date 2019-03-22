@@ -114,3 +114,66 @@ Outputs:
   * cond_based_tfs: structure of size (1, nconditions) containing hand-space tuned TFR average for different states
 
 ## Data Structures
+
+### ´all_states.mat´
+
+Structure to store configurations for analyzing each state separately
+
+Fields:
+
+* state_ID: unique identifier for the state
+* name: name of state
+* description: description of state
+* tplus_onset: time period after state onset until which analysis should be done.
+* tminus_onset: time period before state onset from which analysis should be done.
+
+### lfp_tfa_cfg
+
+Main configuration for LFP time frequency analysis. This structure contains inner structures for configuring each process in the LFP analysis
+
+1. 
+
+### states_lfp
+
+Structure of size (1,nsites) containing LFP data and time frequency spectrograms for each trial for all sites of a session and information regarding the trial conditions. 
+
+Fields: 
+
+* session: (string) name of session analysed
+* site_ID: (string) name of site
+* target: (string) recorded target
+* recorded_hemispace: (string, values = {'R', 'L'}) hemispace where electrodes are placed
+* trials: struct of size (1, Ntrials) with information about the trial
+
+states_lfp.trials
+  * block: (double) block number
+  * choice_trial: (logical) whether the trial is instructed (0) or a choice (1) trial
+  * lfp_data: (1xNtimesamples double) array containing recorded LFP data for the trial
+  * time: (1xNtimesamples double) array containing timestamps for LFP samples
+  * fsample: (1x1 double) sampling frequency of LFP for the trial in Hz
+  * tsample: (1x1 double) sampling time of LFP data in s
+  * reach_hand: (string) hand used by monkey to reach target (values = {'R', 'L'})
+  * reach_space: (string) space where the reach target appeared (values = {'R', 'L'})
+  * hndspc_lbl: (string) reach hand-reach space combination for the trial(values = {'RH RS', 'RH LS', 'LH RS', 'LHLS'}, where 'RH RS' - right hand right space, and so on)
+  * perturbation: (double) whether the trial is done before (0) or after (1) inactivation
+  * tfs: (1x1 struct) containing time frequency spectrogram data for the trial
+    * powspctrm: (1 x N_freqbins x N_timebins double) array containing raw power spectrogram, N_freqbins: no:of frequency bins, N_timebins: no:of time bins)
+    * freq: (1 x N_freqbins double) array containing frequency values at middle of each frequency bin
+    * time: (1 x N_timebins double) array containing timestamps at middle of each sliding time window
+  * states: (1 x N_states struct) structure containing time information for all relevant states in the trial
+    * id: (1x1 double) state identifier
+    * name: (string) name of the state, should be same as that of name in all_states
+    * onset_t: (1x1 double) state onset time in seconds
+    * start_t: (1x1 double) time at which analysis of the state should start in seconds (should correspond to onset_t - all_states(s).tminus_onset, where s is the corresponding state index)
+    * end_t: (1x1 double) time at which analysis of the state should end in seconds (should correspond to onset_t + all_states(s).tplus_onset, where s is the corresponding state index)
+    * onset_s: (1x1 double) sample number corresponding to onset_t
+    * start_s: (1x1 double) sample number corresponding to start_t
+    * end_t: (1x1 double) sample number corresponding to onset_t
+  * trial_period: (1x2 double) start and end time of trial in seconds (from start_t of first state to end_t of last state in all_states)
+  * noisy: (1x1 double) indicate whether the trial is noisy (1) or not (0). 
+  
+* baseline_mean: (1xN_freqbins double) array containing mean LFP power for each frequency bin during the baseline period. 
+* baseline_std: (1xN_freqbins double) array containing standard deviation of LFP power for each frequency bin during the baseline period. 
+
+### 
+

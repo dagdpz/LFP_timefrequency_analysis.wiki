@@ -131,7 +131,7 @@ Fields:
 
 Main configuration for LFP time frequency analysis. This structure contains inner structures for configuring each process in the LFP analysis
 
-1. 
+In progress
 
 ### states_lfp
 

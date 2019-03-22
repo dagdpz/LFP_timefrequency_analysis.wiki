@@ -205,6 +205,7 @@ Fields:
   * site_ID: (string) site identifier
   * session: (string) session name
   * site_evoked_lfp: (N_analyzedstates x 4 struct) Evoked LFP average for four hand-space tunings for analysed states.
+* tfs_avg_session: (N_analyzedstates x 4 struct) Spectrogram average acroos all sites for four hand-space tunings for analysed states.
   
 
 

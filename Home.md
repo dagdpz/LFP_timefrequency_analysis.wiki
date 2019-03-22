@@ -82,4 +82,35 @@ LFP derivative threshold = mean +/- (lfp_tfa_cfg.noise.diff_thr * std)
 
 LFP power threshold = mean + lfp_tfa_cfg.noise.pow_thr * std
 
+### lfp_tfa_compute_baseline.m
+
+Computes the LFP spectral power mean and standard deviation during baseline period of all non-noisy trials based on the given configuration
+
+[ states_lfp, baseline ] = lfp_tfa_compute_baseline(states_lfp, lfp_tfa_cfg)
+
+Inputs: 
+
+  * states_lfp: structure of size (1, nsites) containing LFP data and time frequency spectrograms for all trials
+  * lfp_tfa_cfg: structure containing configurations for defining the baseline period
+
+Outputs:
+
+  * states_lfp: same struture as input, but with an additional field 'baseline' to store the baseline power mean and standard deviation and configuration used to compute baseline power
+
+### lfp_tfa_compute_plot_tfr.m 
+
+Plot TFR average and evoked LFP response per site and average across sites
+
+[cond_based_tfs] = lfp_tfa_compute_plot_tfr(states_lfp, analyse_states, cfg_condition, cfg_baseline, root_results_folder )  
+
+Inputs: 
+  * states_lfp: structure of size (1, nsites) containing LFP data and time frequency spectrograms for all trials and information about trials
+  * analyse_states: cell array containing ids of states to be analyzed
+  * cfg_condition: structure containing configuration of conditions to be analyzed
+  * cfg_baseline: structure containing configuration for baseline normalization
+  * root_results_folder: root folder to which results and plots from analysis should be saved. 
+
+Outputs: 
+  * cond_based_tfs: structure of size (1, nconditions) containing hand-space tuned TFR average for different states
+
 ## Data Structures

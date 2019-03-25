@@ -200,12 +200,33 @@ Here conditions are defined by combinations of the following information:
 Fields:
 
 * sites: (1 x N_sites struct) structure containing site wise average of condition-based spectrograms and evoked LFP responses
-  * tfs_avg_sites: (N_analyzedstates x 4 struct) Spectrogram average for four hand-space tunings for analysed states. 
   * ntrials (1x4 double) number of trials for each hand-space tuning for this site
   * site_ID: (string) site identifier
   * session: (string) session name
-  * site_evoked_lfp: (N_analyzedstates x 4 struct) Evoked LFP average for four hand-space tunings for analysed states.
-* tfs_avg_session: (N_analyzedstates x 4 struct) Spectrogram average acroos all sites for four hand-space tunings for analysed states.
+  * site_evoked_lfp: (N_analyzedstates x 4 struct) Evoked LFP average for a site for four hand-space tunings for analysed states.
+    * mean: (1xN double) array containing evoked LFP average for a time period of interest around the analysed state (N = number of samples within the time period of interest). 
+    * std: (1xN double) array containing evoked LFP standard deviation for a time period of interest around the analysed state (N = number of samples within the time period of interest). 
+    * time: (1xN double) array containing timestamps for the period of interest. 
+    * hs_label: (string) hand-space label (values = {'RH RS', 'RH LS', 'LH RS', 'LH LS'})
+    * state: (1x1 double) id of the analysed state
+  * tfs_avg_site: (N_analyzedstates x 4 struct) Average power spectrogram for a site for four hand-space tunings for analysed states.
+    * powspctrm: (1xKxM double) array which stores the spectrogram average for one condition for one hand space label for a period of interest around a state. (M = number of time bins within the period of interest around the state, K = number of frequency bins)
+    * time: (1xM double) midpoints of timebins within the period of interest around the state
+    * freq: (1xK double) midpoints of frequency bins of spectrogram
+    * hs_label: (string) hand-space label (values = {'RH RS', 'RH LS', 'LH RS', 'LH LS'})
+    * state: (1x1 double) id of the analysed state
+* tfs_avg_session: (N_analyzedstates x 4 struct) Spectrogram average across all sites for four hand-space tunings for analysed states.
+  * powspctrm: (1xKxM double) array which stores the spectrogram average for one condition for one hand space label for a period of interest around a state. (M = number of time bins within the period of interest around the state, K = number of frequency bins)
+  * time: (1xM double) midpoints of timebins within the period of interest around the state
+  * freq: (1xK double) midpoints of frequency bins of spectrogram
+  * hs_label: (string) hand-space label (values = {'RH RS', 'RH LS', 'LH RS', 'LH LS'})
+  * state: (1x1 double) id of the analysed state
+* evoked_lfp_session: (N_analyzedstates x 4 struct) Evoked LFP average across all sites for a session for four hand-space tunings for analysed states.
+  * mean: (1xN double) array containing evoked LFP average for a time period of interest around the analysed state (N = number of samples within the time period of interest). 
+  * std: (1xN double) array containing evoked LFP standard deviation for a time period of interest around the analysed state (N = number of samples within the time period of interest). 
+  * time: (1xN double) array containing timestamps for the period of interest. 
+  * hs_label: (string) hand-space label (values = {'RH RS', 'RH LS', 'LH RS', 'LH LS'})
+  * state: (1x1 double) id of the analysed state
   
 
 

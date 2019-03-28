@@ -131,7 +131,41 @@ Fields:
 
 Main configuration for LFP time frequency analysis. This structure contains inner structures for configuring each process in the LFP analysis
 
-In progress
+Fields:
+_Initial configuration_
+* data_folder: (string, Required) folder containing the LFP data
+* data_filepath: (string, Required) absolute path to the .mat file containing processed LFP data from Lukas' pipeline
+* root_results_fldr: (string, Required) path to the folder where results will be stored
+* all_states: (struct, Required) structure containing information about states, created by lfp_tfa_define_states
+* maxsites: maximum number of sites to analyze
+_Spectrogram calculation_
+* tfr.method: (string) Method to be used for LFP time frequency spectrogram calculation
+* tfr.width: (int) number of cycles for cycle-based TFS calculation
+* tfr.foi: (1xN_freqbins double) midpoints of frequency bins of LFP spectrograms
+* tfr.taper: (string) Taper (single or multi) to be used for spectrogram calculation
+_Noise detection_
+* noise.methods (1xK cell): methods to be used for noise detection 
+  * 'amp': noise detection based on LFP raw amplitude
+  * 'std': noise detection based on standard deviation of trialwise LFP
+  * 'diff': noise detection based on LFP derivative
+  * 'pow': noise detection based on LFP power
+* noise.amp_thr: (int) threshold for raw LFP amplitude (in no:of standard deviations from mean LFP data across all trials)
+* noise.amp_N: (int) number of consecutive raw LFP samples to be beyond the threshold to mark a trial as noisy. 
+* noise.std_thr: (int) threshold for trial-wise LFP standard deviation beyond which trial is marked noisy (in multiples of standard deviation of concatenated LFP trails)
+* noise.diff_thr: (int) threshold for LFP derivative (in no:of standard deviations from mean LFP derivative across all trials)
+* noise.diff_N: (int) number of consecutive LFP derivative samples to be beyond the threshold to mark a trial as noisy. 
+* noise.pow_thr: (int) threshold for lfp spectral power (in no:of standard deviations from mean)
+* noise.results_folder: (string) path to folder to save the results
+* noise.plottrials: (boolean) whether the single trials should be plotted
+_baseline computation_
+* baseline_ref_state: (String) reference state for baseline computation, the time period of baseline should be referred to the onset of this state. Leave '' to consider entire trial period for baseline computation
+* baseline_period: (1x2 double) period [start_time(s), end_time(s)] (w.r.t. the onset of cfg_tfs.baseline_ref_state) to be considered for each trial for baseline computation. 'trial' to consider the entire trial period for baseline computation
+* baseline_block: (1xM int) blocks of LFP trials to be considered for baseline power calculation
+* choice_trial: (boolean) whether to consider choice trials (1) or instructed trials (1) for baseline power computation
+_TFR averaging_
+* add_conditions: (1xN_c struct) number of additional conditions to analyse (by combining blocks)
+  * add_conditions.blocks: (string or [1xB int]) block numbers to combine, 'inactivation' to combine all inactivation blocks
+* baseline_method: (string) method to be used for baseline normalization ('zscore', 'division', 'subtraction', 'relchange')
 
 ### states_lfp
 

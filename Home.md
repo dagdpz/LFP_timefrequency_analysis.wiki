@@ -4,6 +4,19 @@ Welcome to the LFP_timefrequency_analysis wiki!
 
 This document walks through the time frequency analysis pipeline for LFP. It focuses on the settings, process flow and organization of data structures
 
+## Settings
+
+This section explains the settings to be configured for running the LFP time frequency analysis. All settings which can be configured are saved inside a structure called `lfp_tfa_cfg` which is set by the function `lfp_tfa_define_settings`. The different fields of the structure are
+
+1. `version` - a version number to be defined for the analysis
+2. `data_folder` - folder which contains the LFP data (in the format same as Lukas' pipeline, eg: sites_Linus_20160722.mat)
+3. `trialinfo.start_state` - ID of the state which marks the beginning of a trial period
+4. `trialinfo.end_state` - ID of the state which marks the end of a trial period
+5. `lesional_hemisphere` - Hemisphere inactivated or to be inactivated (R/L)
+6. `tfr.method` - method to be used for calculating the spectra using FieldTrip's `ft_freqanalysis` ('mtmfft'/'mtmconvol'/'wavelet'). See also [http://www.fieldtriptoolbox.org/reference/ft_freqanalysis/](http://www.fieldtriptoolbox.org/reference/ft_freqanalysis/)
+7. `tfr.width` - number of cycles of the wavelet
+8. 
+
 ## Process flow
 
 ### Main file: lfp_tfa_mainscript.m 

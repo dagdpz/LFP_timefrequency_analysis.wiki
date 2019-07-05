@@ -1,0 +1,269 @@
+2. `data_folder` - folder which contains the LFP data (in the format same as Lukas' pipeline, eg: sites_Linus_20160722.mat)
+3. `trialinfo.start_state` - ID of the state which marks the beginning of a trial period
+4. `trialinfo.end_state` - ID of the state which marks the end of a trial period
+5. `lesional_hemisphere` - Hemisphere inactivated or to be inactivated (R/L)
+6. `tfr.method` - method to be used for calculating the spectra using FieldTrip's `ft_freqanalysis` ('mtmfft'/'mtmconvol'/'wavelet'). See also [http://www.fieldtriptoolbox.org/reference/ft_freqanalysis/](http://www.fieldtriptoolbox.org/reference/ft_freqanalysis/)
+7. `tfr.width` - number of cycles of the wavelet
+8. 
+
+## Process flow
+
+### Main file: lfp_tfa_mainscript.m 
+
+Read, process and analyse LFP data for one session using time frequency spectrograms for specified conditions and 4 hand-space tunings. 
+
+1. User selects the folder with LFP data (.mat file with processed LFP from Lukas' pipeline, example: Y:\Projects\PPC_pulv_eye_hand\ephys\MIP_dPul_inj_working_post_sfn\sites_Linus_20170622.mat)
+2. Folder to save the results is created in the same folder as the data file
+3. Function call (lfp_tfa_define_states) to get information about states as a structure (all_states)
+4. Indicate the number of sites (maxsites). Set to inf to analyse all sites of a session. 
+5. Read processed LFP 
+  * Function call (lfp_tfa_read_LFP) to read the processed LFP from the data folder and calculate trial-wise time frequency spectrograms. 
+6. Reject noisy LFP trials
+  * Configure noise rejection settings - cfg_noise
+  * Function call (lfp_tfa_reject_noisy_trials) to mark noisy LFP trails for all analysed sites in a session
+7. Compute LFP baseline power for each site
+  * Configure baseline calculation settings - cfg_tfs
+  * Function call (lfp_tfa_compute_baseline) to compute mean and standard deviation of LFP spectral power during baseline period for each site
+8. Plot average time frequency response and evoked LFP response for different conditions for eacj site and average across sites. 
+  * Configure plot settings - cfg_condition, cfg_baseline, analyse_states
+  * Function call (lfp_tfa_compute_plot_tfr) to compute the average time frequency response and evoked LFP response for each site for given conditions and plot site average and average across sites
+
+### lfp_tfa_define_states.m 
+
+Function which prepares a structure containing configuration for analysis of states 
+
+**`all_states = lfp_tfa_define_states(results_fldr)`**
+
+Inputs:
+  * results_fldr: folder to save the resulting structure
+
+Outputs:
+  * all_states: structure containing states configuration
+
+### lfp_tfa_read_LFP.m
+
+Function to read the processed LFP from the data folder and calculate trial-wise time frequency spectrograms using cycle-based wavelet approach.
+
+**`states_lfp = lfp_tfa_create_ft_datatype( session_filename, all_states, maxsites, root_results_fldr )`**
+
+Inputs: 
+  * session_filename: path to folder containing LFP data (from step1)
+  * all_states: info about states (from step 3)
+  * maxsites: maximum no:of sites to be analysed from the session (maxsites, step 4)
+  * root_results_fldr : folder to save results (from step 2)
+
+Outputs: 
+  * states_lfp: struct of size (1, nsites) containing relevant LFP data from successful trials. For information about the fields, see 
+
+### lfp_tfa_reject_noisy_trials.m
+
+Function to mark noisy LFP trails for all analysed sites in a session
+
+[states_lfp, noisy_trials] = lfp_tfa_reject_noisy_trials(states_lfp, lfp_tfa_cfg.noise);
+
+Inputs: 
+  * states_lfp: structure of size (1, nsites) containing LFP data and time frequency histograms of successful trials. 
+  * lfp_tfa_cfg.noise: structure containing configurations for noise detection criteria
+
+Outputs:
+  * states_lfp: same structure as input, but with an additional field 'noisy' under field 'trials' which indicates if the trial is noisy (1) or not noisy(0)
+
+Four different noise rejection criteria are used: 
+
+1. A trial is marked noisy if atleast lfp_tfa_cfg.noise.amp_N consecutive raw LFP samples are beyond a threshold. The threshold is calculated from the mean and standard deviation of raw LFP data across all trial periods for a site. 
+
+Raw LFP threshold = mean +/- (lfp_tfa_cfg.noise.amp_thr * std)
+
+2. A trial is marked noisy if the standard deviation of LFP samples within the trial is more than lfp_tfa_cfg.noise.std_thr times standard deviation of LFP samples across all trials. 
+
+3. A trial is marked noisy if atleast lfp_tfa_cfg.noise.diff_N consecutive LFP derivative samples are beyond a threshold. The threshold is calculated from the mean and standard deviation of LFP derivative across all trial periods for a site. 
+
+LFP derivative threshold = mean +/- (lfp_tfa_cfg.noise.diff_thr * std)
+
+4. A trial is marked noisy if at any time bin of the LFP spectrogram, more than 50% of frequency bins have power beyond a threshold. The threshold is calculated from the mean and standard deviation of LFP power for each freq bin across all trials. 
+
+LFP power threshold = mean + lfp_tfa_cfg.noise.pow_thr * std
+
+### lfp_tfa_compute_baseline.m
+
+Computes the LFP spectral power mean and standard deviation during baseline period of all non-noisy trials based on the given configuration
+
+[ states_lfp, baseline ] = lfp_tfa_compute_baseline(states_lfp, lfp_tfa_cfg)
+
+Inputs: 
+
+  * states_lfp: structure of size (1, nsites) containing LFP data and time frequency spectrograms for all trials
+  * lfp_tfa_cfg: structure containing configurations for defining the baseline period
+
+Outputs:
+
+  * states_lfp: same struture as input, but with an additional field 'baseline' to store the baseline power mean and standard deviation and configuration used to compute baseline power
+
+### lfp_tfa_compute_plot_tfr.m 
+
+Plot TFR average and evoked LFP response per site and average across sites
+
+[cond_based_tfs] = lfp_tfa_compute_plot_tfr(states_lfp, analyse_states, cfg_condition, cfg_baseline, root_results_folder )  
+
+Inputs: 
+  * states_lfp: structure of size (1, nsites) containing LFP data and time frequency spectrograms for all trials and information about trials
+  * analyse_states: cell array containing ids of states to be analyzed
+  * cfg_condition: structure containing configuration of conditions to be analyzed
+  * cfg_baseline: structure containing configuration for baseline normalization
+  * root_results_folder: root folder to which results and plots from analysis should be saved. 
+
+Outputs: 
+  * cond_based_tfs: structure of size (1, nconditions) containing hand-space tuned TFR average for different states
+
+## Data Structures
+
+### ´all_states.mat´
+
+Structure to store configurations for analyzing each state separately
+
+Fields:
+
+* state_ID: unique identifier for the state
+* name: name of state
+* description: description of state
+* tplus_onset: time period after state onset until which analysis should be done.
+* tminus_onset: time period before state onset from which analysis should be done.
+
+### lfp_tfa_cfg
+
+Main configuration for LFP time frequency analysis. This structure contains inner structures for configuring each process in the LFP analysis
+
+Fields:
+_Initial configuration_
+* data_folder: (string, Required) folder containing the LFP data
+* data_filepath: (string, Required) absolute path to the .mat file containing processed LFP data from Lukas' pipeline
+* root_results_fldr: (string, Required) path to the folder where results will be stored
+* all_states: (struct, Required) structure containing information about states, created by lfp_tfa_define_states
+* maxsites: maximum number of sites to analyze
+_Spectrogram calculation_
+* tfr.method: (string) Method to be used for LFP time frequency spectrogram calculation
+* tfr.width: (int) number of cycles for cycle-based TFS calculation
+* tfr.foi: (1xN_freqbins double) midpoints of frequency bins of LFP spectrograms
+* tfr.taper: (string) Taper (single or multi) to be used for spectrogram calculation
+_Noise detection_
+* noise.methods (1xK cell): methods to be used for noise detection 
+  * 'amp': noise detection based on LFP raw amplitude
+  * 'std': noise detection based on standard deviation of trialwise LFP
+  * 'diff': noise detection based on LFP derivative
+  * 'pow': noise detection based on LFP power
+* noise.amp_thr: (int) threshold for raw LFP amplitude (in no:of standard deviations from mean LFP data across all trials)
+* noise.amp_N: (int) number of consecutive raw LFP samples to be beyond the threshold to mark a trial as noisy. 
+* noise.std_thr: (int) threshold for trial-wise LFP standard deviation beyond which trial is marked noisy (in multiples of standard deviation of concatenated LFP trails)
+* noise.diff_thr: (int) threshold for LFP derivative (in no:of standard deviations from mean LFP derivative across all trials)
+* noise.diff_N: (int) number of consecutive LFP derivative samples to be beyond the threshold to mark a trial as noisy. 
+* noise.pow_thr: (int) threshold for lfp spectral power (in no:of standard deviations from mean)
+* noise.results_folder: (string) path to folder to save the results
+* noise.plottrials: (boolean) whether the single trials should be plotted
+_baseline computation_
+* baseline_ref_state: (String) reference state for baseline computation, the time period of baseline should be referred to the onset of this state. Leave '' to consider entire trial period for baseline computation
+* baseline_period: (1x2 double) period [start_time(s), end_time(s)] (w.r.t. the onset of cfg_tfs.baseline_ref_state) to be considered for each trial for baseline computation. 'trial' to consider the entire trial period for baseline computation
+* baseline_block: (1xM int) blocks of LFP trials to be considered for baseline power calculation
+* choice_trial: (boolean) whether to consider choice trials (1) or instructed trials (1) for baseline power computation
+_TFR averaging_
+* add_conditions: (1xN_c struct) number of additional conditions to analyse (by combining blocks)
+  * add_conditions.blocks: (string or [1xB int]) block numbers to combine, 'inactivation' to combine all inactivation blocks
+* baseline_method: (string) method to be used for baseline normalization ('zscore', 'division', 'subtraction', 'relchange')
+
+### states_lfp
+
+Structure of size (1,nsites) containing LFP data and time frequency spectrograms for each trial for all sites of a session and information regarding the trial conditions. 
+
+Fields: 
+
+* session: (string) name of session analysed
+* site_ID: (string) name of site
+* target: (string) recorded target
+* recorded_hemispace: (string, values = {'R', 'L'}) hemispace where electrodes are placed
+* trials: struct of size (1, Ntrials) with information about the trial
+
+states_lfp.trials
+  * block: (double) block number
+  * choice_trial: (logical) whether the trial is instructed (0) or a choice (1) trial
+  * lfp_data: (1xNtimesamples double) array containing recorded LFP data for the trial
+  * time: (1xNtimesamples double) array containing timestamps for LFP samples
+  * fsample: (1x1 double) sampling frequency of LFP for the trial in Hz
+  * tsample: (1x1 double) sampling time of LFP data in s
+  * reach_hand: (string) hand used by monkey to reach target (values = {'R', 'L'})
+  * reach_space: (string) space where the reach target appeared (values = {'R', 'L'})
+  * hndspc_lbl: (string) reach hand-reach space combination for the trial(values = {'RH RS', 'RH LS', 'LH RS', 'LHLS'}, where 'RH RS' - right hand right space, and so on)
+  * perturbation: (double) whether the trial is done before (0) or after (1) inactivation
+  * tfs: (1x1 struct) containing time frequency spectrogram data for the trial
+    * powspctrm: (1 x N_freqbins x N_timebins double) array containing raw power spectrogram, N_freqbins: no:of frequency bins, N_timebins: no:of time bins)
+    * freq: (1 x N_freqbins double) array containing frequency values at middle of each frequency bin
+    * time: (1 x N_timebins double) array containing timestamps at middle of each sliding time window
+  * states: (1 x N_states struct) structure containing time information for all relevant states in the trial
+    * id: (1x1 double) state identifier
+    * name: (string) name of the state, should be same as that of name in all_states
+    * onset_t: (1x1 double) state onset time in seconds
+    * start_t: (1x1 double) time at which analysis of the state should start in seconds (should correspond to onset_t - all_states(s).tminus_onset, where s is the corresponding state index)
+    * end_t: (1x1 double) time at which analysis of the state should end in seconds (should correspond to onset_t + all_states(s).tplus_onset, where s is the corresponding state index)
+    * onset_s: (1x1 double) sample number corresponding to onset_t
+    * start_s: (1x1 double) sample number corresponding to start_t
+    * end_t: (1x1 double) sample number corresponding to onset_t
+  * trial_period: (1x2 double) start and end time of trial in seconds (from start_t of first state to end_t of last state in all_states)
+  * noisy: (1x1 double) indicate whether the trial is noisy (1) or not (0). 
+  
+* baseline_mean: (1xN_freqbins double) array containing mean LFP power for each frequency bin during the baseline period. 
+* baseline_std: (1xN_freqbins double) array containing standard deviation of LFP power for each frequency bin during the baseline period. 
+
+### baseline
+
+Structure which stores LFP power during baseline period
+
+Fields: 
+
+* mean: (1xN_freqbins double) array containing mean LFP power for each frequency bin during the baseline period. 
+* std: (1xN_freqbins double) array containing standard deviation of LFP power for each frequency bin during the baseline period. 
+* cfg: (1x1 struct) configuration used for LFP power calculation during baseline. 
+
+### cond_based_tfs
+
+(1xN_conditions struct): Structure which saves the LFP spectrogram averages and average evoked LFP response for different trial conditions over different sites and average across sites
+
+N_conditions = number of conditions
+
+Here conditions are defined by combinations of the following information:
+1. Hemispace from which the LFP is recorded (left/right)
+2. Type of trial (choice/instructed)
+3. Block number of LFP data
+4. Whether the monkey was inactivated or not during the experiment
+
+Fields:
+
+* sites: (1 x N_sites struct) structure containing site wise average of condition-based spectrograms and evoked LFP responses
+  * ntrials (1x4 double) number of trials for each hand-space tuning for this site
+  * site_ID: (string) site identifier
+  * session: (string) session name
+  * site_evoked_lfp: (N_analyzedstates x 4 struct) Evoked LFP average for a site for four hand-space tunings for analysed states.
+    * mean: (1xN double) array containing evoked LFP average for a time period of interest around the analysed state (N = number of samples within the time period of interest). 
+    * std: (1xN double) array containing evoked LFP standard deviation for a time period of interest around the analysed state (N = number of samples within the time period of interest). 
+    * time: (1xN double) array containing timestamps for the period of interest. 
+    * hs_label: (string) hand-space label (values = {'RH RS', 'RH LS', 'LH RS', 'LH LS'})
+    * state: (1x1 double) id of the analysed state
+  * tfs_avg_site: (N_analyzedstates x 4 struct) Average power spectrogram for a site for four hand-space tunings for analysed states.
+    * powspctrm: (1xKxM double) array which stores the spectrogram average for one condition for one hand space label for a period of interest around a state. (M = number of time bins within the period of interest around the state, K = number of frequency bins)
+    * time: (1xM double) midpoints of timebins within the period of interest around the state
+    * freq: (1xK double) midpoints of frequency bins of spectrogram
+    * hs_label: (string) hand-space label (values = {'RH RS', 'RH LS', 'LH RS', 'LH LS'})
+    * state: (1x1 double) id of the analysed state
+* tfs_avg_session: (N_analyzedstates x 4 struct) Spectrogram average across all sites for four hand-space tunings for analysed states.
+  * powspctrm: (1xKxM double) array which stores the spectrogram average for one condition for one hand space label for a period of interest around a state. (M = number of time bins within the period of interest around the state, K = number of frequency bins)
+  * time: (1xM double) midpoints of timebins within the period of interest around the state
+  * freq: (1xK double) midpoints of frequency bins of spectrogram
+  * hs_label: (string) hand-space label (values = {'RH RS', 'RH LS', 'LH RS', 'LH LS'})
+  * state: (1x1 double) id of the analysed state
+* evoked_lfp_session: (N_analyzedstates x 4 struct) Evoked LFP average across all sites for a session for four hand-space tunings for analysed states.
+  * mean: (1xN double) array containing evoked LFP average for a time period of interest around the analysed state (N = number of samples within the time period of interest). 
+  * std: (1xN double) array containing evoked LFP standard deviation for a time period of interest around the analysed state (N = number of samples within the time period of interest). 
+  * time: (1xN double) array containing timestamps for the period of interest. 
+  * hs_label: (string) hand-space label (values = {'RH RS', 'RH LS', 'LH RS', 'LH LS'})
+  * state: (1x1 double) id of the analysed state
+  
+
+
+

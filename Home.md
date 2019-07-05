@@ -8,7 +8,140 @@ This document walks through the time frequency analysis pipeline for LFP. It foc
 
 This section explains the settings to be configured for running the LFP time frequency analysis. All settings which can be configured are saved inside a structure called `lfp_tfa_cfg` which is set by the function `lfp_tfa_define_settings`. The different fields of the structure are
 
-1. `version` - a version number to be defined for the analysis
+1. `lfp_tfa_cfg.version` - a version to be defined for the analysis. This can be a user defined string to indicate the version of the analysis. The analysis results will be stored in different folders for different versions. Therefore, if same settings has to be applied for two analyses, a different value can be set as `lfp_tfa_cfg.version`
+2. `lfp_tfa_cfg.info_filepath` - absolute path to the sorted neurons excel file, from which information about sessions and
+ individual sites can be obtained (for future use)
+3. `lfp_tfa_cfg.use_datasets` - dataset to be used for analysis, see entry **Set** in the sorted neurons excel file
+ only those sessions belonging to **Set** = `lfp_tfa_cfg.use_datasets` will be used for analysis
+4. `lfp_tfa_cfg.results_folder` - absolute path to the folder where the results of analysis should be stored. The results will be stored under a sub-sub folder below `lfp_tfa_cfg.results_folder`, which can be found as `lfp_tfa_cfg.results_folder`\[current date]\ver_'`lfp_tfa_cfg.version`'. For example, if 
+`lfp_tfa_cfg.results_folder = 'Y:\Personal\Sarath\Results\LFP_TFA_Results';` and 
+`lfp_tfa_cfg.version = 'Linus_inactivation'` and current date is 04-Jul-2019
+then results will be stored under 'Y:\Personal\Sarath\Results\LFP_TFA_Results\04-Jul-2019\ver_Linus_inactivation'
+5. `lfp_tfa_cfg.session_info` - info about sessions to be analysed
+ should be a 1 x N struct, N = number of sessions to analyse
+ Each struct element the struct should contain the following fields:
+       Monkey:         name of monkey (string)
+       Date:           recording date (string of format YYYYMMDD)
+       Input_file:     Absolute path to the file containing LFP data for the session
+       Preinj_blocks:  Blocks to be considered for pre-injection, typically 0
+       Postinj_blocks: Blocks to be considered for post-injection, can be integer, array of integers, 'all' or 'allbutone' 
+           'all' - all post-injection blocks will be combined
+           'allbutfirst' - all blocks from the second post-injection block will be combined
+           integer - only one block (whose block number is specified by the given integer) is considered for post- 
+           injection
+           integer array - all blocks from integer array are considered as post-injection
+6. `lfp_tfa_cfg.analyses` - what kind of analyses should be performed on LFP data
+This field should be a cell array of strings 
+ Currently supported analyses are 'tfs', 'evoked', 'pow', and 'sync'
+       'tfs'       - LFP time frequency spectrogram average for given conditions and time windows
+       'evoked'    - LFP evoked response average for given conditions and time windows
+       'pow'       - LFP power spectrum average for given conditions and epochs
+       'sync'      - LFP-LFP phase synchronization measure for given conditions and
+           time windows
+7. `lfp_tfa_cfg.compare.targets` - targets to be included in the analysis
+This field should be a cell array of strings which indicate the target names. The target names should be same as the target field in the LFP data structure. Those targets which are not in the analysed sessions will be ignored
+ Example:
+     `lfp_tfa_cfg.compare.targets = {'MIPa_R', 'MIPa_L', 'dPul_R', 'dPul_L'}; `
+8. `lfp_tfa_cfg.compare.target_pairs` - target pairs to be included for LFP-LFP sychronization. 
+This field is only required if `lfp_tfa_cfg.analyses` contains 'sync'. This field should be a 1xN cell array of 1x2 cell array of strings which indicate the target pairs between which the LFP-LFP phase synchronization should be calculated
+Example:
+    `lfp_tfa_cfg.compare.target_pairs = {{'MIP_R', 'MIP_R'}, {'MIP_R', 'MIP_L'}, {'MIP_L', 'MIP_L'}}; `
+9. `lfp_tfa_cfg.ref_hemisphere` - reference hemisphere for hand-space labelling
+This field can take values 'R' (for right hemisphere) or 'L' (for left hemisphere)
+`lfp_tfa_cfg.ref_hemisphere` is used for labelling contra and ipsi hand and space
+Set `lfp_tfa_cfg.ref_hemisphere` to lesioned hemishere for ipsi lesional and contra lesional labeling
+Set `lfp_tfa_cfg.ref_hemisphere` to recorded hemishere for ipsi lateral and contra lateral labeling
+10. `lfp_tfa_cfg.maxsites` - maximum no:of sites to analyse from each session
+ If maxsites < total number of sites in a session, only maxsite number of sites will be analysed, Set to infinity to 
+ analyse all sites
+ Examples:
+     `lfp_tfa_cfg.maxsites = 2;` only first two sites will be analysed from  each session
+     `lfp_tfa_cfg.maxsites = inf;` all the sites will be analysed from each session
+11. `lfp_tfa_cfg.compare.types` - trial types to be included in the analysis
+ This field should be a vector of integers specifying the types to be analysed. 
+ Entries should be same as one of the type specified in the 'type' field in the input LFP data
+ Example: 
+ `lfp_tfa_cfg.compare.types = [4];` - only analyse trials with type = 4
+ `lfp_tfa_cfg.compare.types = [4, 2];` - analyse trials with type = 4 and type = 2 separately
+ `lfp_tfa_cfg.compare.types = nan;` - Ignore trial type (trials with any type value are combined)
+12. `lfp_tfa_cfg.compare.effectors` - effectors to be included in the analysis
+ This field should be a vector of integers specifying the effectors to be included in analysis. 
+ Entries should be same as one of the type specified in the 'effector' field in the input LFP data
+ Example: 
+ 1. `lfp_tfa_cfg.compare.types = [4];` - analyse only trials with effector = 4
+ 2. `lfp_tfa_cfg.compare.types = [4, 6];` - analyse trials with effector = 4 and effector = 6 separately
+ 3. `lfp_tfa_cfg.compare.types = nan;` - Ignore effector (trials with any effector value are combined)
+13. `lfp_tfa_cfg.compare.choice_trials` - which type of choice trials are to be included in the analysis
+ Examples:
+ 1. `lfp_tfa_cfg.compare.choice_trials = 0;`  analyse only instructed trials
+ 2. `lfp_tfa_cfg.compare.choice_trials = 1;`  analyse only choice trials
+ 3. `lfp_tfa_cfg.compare.choice_trials = [0, 1];` - analyse choice and instructed trials separately
+ 4. `lfp_tfa_cfg.compare.choice_trials = nan;` - ignore choice (both choice and instructed trials are combined)
+14. lfp_tfa_cfg.compare.reach_hands - reach hands to be included for analysis
+ This field can contain only values 'R', 'L' or nan
+ Examples: 
+ 1. `lfp_tfa_cfg.compare.reach_hands = {'L'};` include only those trials in which reach hand is left
+ 2. `lfp_tfa_cfg.compare.reach_hands = {'R'};` include only those trials in which reach hand is right
+ 3. `lfp_tfa_cfg.compare.reach_hands = {'L', 'R'};` analyse the trials in which reach hand is left and right separately
+ 4. `lfp_tfa_cfg.compare.reach_hands = nan;` ignore hand label (trial with any hand label is combined)
+15. `lfp_tfa_cfg.compare.reach_spaces` - reach space to be included for analysis
+ This field should be nan or a cell array that contain only values 'R', 'L'
+ Examples:
+ 1. `lfp_tfa_cfg.compare.reach_hands = {'L'};` include only those trials in which reach hand is left
+ 2. `lfp_tfa_cfg.compare.reach_hands = {'R'};` include only those trials in which reach hand is right
+ 3. `lfp_tfa_cfg.compare.reach_hands = {'L', 'R'};` analyse the trials in which reach hand is left and right separately
+ 4. `lfp_tfa_cfg.compare.reach_hands = nan;` ignore hand label (trial with any hand label is combined)
+16. `lfp_tfa_cfg.compare.exclude_handspace` - hand space combinations to be excluded from analysis
+ This field should be a cell array with each element containing the hand and space label to be excluded
+ If no hand-space conditions are to be excluded, leave empty
+ Example:
+ 1. lfp_tfa_cfg.compare.exclude_handspace = {'LR', 'RL'}; exclude left hand right space and right hand left space trials
+ 2. lfp_tfa_cfg.compare.exclude_handspace = {'LL', 'RR'}; exclude left hand left space and right hand right space trials
+ 3. lfp_tfa_cfg.compare.exclude_handspace = {'RL', 'RR'}; exclude right hand left space and right hand right space trials
+ 4. lfp_tfa_cfg.compare.exclude_handspace = {}; no hand-space labels excluded from analysis
+17. `lfp_tfa_cfg.compare.perturbations` - perturbations to be included in the analysis
+ This field should be nan, 0, 1 or [0, 1]
+ Examples:
+ lfp_tfa_cfg.compare.perturbations = 0; analyse only pre-injection trials
+ lfp_tfa_cfg.compare.perturbations = 1; analyse only post-injection trials
+ lfp_tfa_cfg.compare.perturbations = [0, 1]; consider the pre-injection and post-injection trials separately
+ lfp_tfa_cfg.compare.perturbations = nan; combine the trials with any perturbation value 
+18. `lfp_tfa_cfg.diff_condition` - differences in conditions to be analysed for LFP time frequency spectrogram and LFP-LFP phase synchronization measures
+ This field should be a cell array, with each entry being another cell array. Each entry should specify the condition to 
+ be compared and the respective values. For example, `lfp_tfa_cfg.diff_condition(1) = {{'perturbation', {0, 1}}};` would 
+ compare post- and pre-injection trials (make a plot of Post - Pre). Two comparisons can be nested. For example, 
+ `lfp_tfa_cfg.diff_condition(2) = {{'perturbation', {0, 1}, 'choice', {0, 1}}};` computes the difference between post and 
+ pre-injection trials among instructed trials and choice trials separately and then compute a difference between these. 
+ i.e., Choice(Post - Pre) - Instructed(Post - Pre). Currently differences can be calculated between choices and 
+ perturbations. 
+19. `lfp_tfa_cfg.trialinfo.start_state` - ID of the reference state which indicates start of a trial
+ Example:
+ `lfp_tfa_cfg.trialinfo.start_state = lfp_tfa_states.FIX_ACQ;` reference for  trial start is the onset of fixation 
+ acquisition
+20. `lfp_tfa_cfg.trialinfo.ref_tstart` - offset to be considered from the onset of trial start reference state for 
+ calculating the trial start time
+ i.e., trial start time = onset of trial start state + start offset
+ Examples: 
+ 1. `lfp_tfa_cfg.trialinfo.ref_tstart = -0.5;` trial start time = onset time of lfp_tfa_cfg.trialinfo.start_state - 0.5
+ 2. `lfp_tfa_cfg.trialinfo.ref_tstart = 0.5;` trial start time = onset time of lfp_tfa_cfg.trialinfo.start_state + 0.5
+21. `lfp_tfa_cfg.trialinfo.end_state` - ID of the reference state which indicates start of a trial
+ Example:
+ lfp_tfa_cfg.trialinfo.end_state = lfp_tfa_states.TAR_HOL; reference state for trial start is the onset of target hold
+22. `lfp_tfa_cfg.trialinfo.ref_tend` - offset to be considered from the onset of trial end reference state for calculating the trial end time
+ i.e., trial end time = onset of trial end state + end offset
+ Example:
+ 1. `lfp_tfa_cfg.trialinfo.ref_tend = 0.5;` trial start time = onset time of lfp_tfa_cfg.trialinfo.end_state + 0.5;
+ 2. `lfp_tfa_cfg.trialinfo.ref_tend = -0.5;` trial start time = onset time of lfp_tfa_cfg.trialinfo.end_state - 0.5
+
+Following settings are used for ft_freqanalysis in FieldTrip toolbox, see [ft_freqanalysis](http://www.fieldtriptoolbox.org/reference/ft_freqanalysis/) for more details
+23. `lfp_tfa_cfg.tfr.method` - method for calculating the LFP power spectra
+This can be 'mtmconvol' or 'wavelet'. This field will be used as `cfg.method` for ft_freqanalysis
+ Example:
+ 1. `lfp_tfa_cfg.tfr.method = 'wavelet';`  implements wavelet time frequency transformation (using Morlet wavelets) based 
+ on multiplication in the frequency domain.
+ 2. `lfp_tfa_cfg.tfr.method = 'mtmconvol';` implements multitaper time-frequency transformation based on multiplication in 
+ the frequency domain
+24. 
 2. `data_folder` - folder which contains the LFP data (in the format same as Lukas' pipeline, eg: sites_Linus_20160722.mat)
 3. `trialinfo.start_state` - ID of the state which marks the beginning of a trial period
 4. `trialinfo.end_state` - ID of the state which marks the end of a trial period

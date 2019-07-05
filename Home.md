@@ -84,29 +84,40 @@ Set `lfp_tfa_cfg.ref_hemisphere` to recorded hemishere for ipsi lateral and cont
  * `lfp_tfa_cfg.compare.reach_hands = {'R'};` include only those trials in which reach hand is right
  * `lfp_tfa_cfg.compare.reach_hands = {'L', 'R'};` analyse the trials in which reach hand is left and right separately
  * `lfp_tfa_cfg.compare.reach_hands = nan;` ignore hand label (trial with any hand label is combined)
+
 15. `lfp_tfa_cfg.compare.reach_spaces` - reach space to be included for analysis
  This field should be nan or a cell array that contain only values 'R', 'L'
+
  Examples:
- 1. `lfp_tfa_cfg.compare.reach_hands = {'L'};` include only those trials in which reach hand is left
- 2. `lfp_tfa_cfg.compare.reach_hands = {'R'};` include only those trials in which reach hand is right
- 3. `lfp_tfa_cfg.compare.reach_hands = {'L', 'R'};` analyse the trials in which reach hand is left and right separately
- 4. `lfp_tfa_cfg.compare.reach_hands = nan;` ignore hand label (trial with any hand label is combined)
-16. `lfp_tfa_cfg.compare.exclude_handspace` - hand space combinations to be excluded from analysis
+ * `lfp_tfa_cfg.compare.reach_spaces = {'L'};` include only those trials in which acquired target is on left
+ * `lfp_tfa_cfg.compare.reach_hands = {'R'};` include only those trials in
+   which acquired target is on right
+ * `lfp_tfa_cfg.compare.reach_hands = {'L', 'R'};` analyse the trials in which acquired target is on left and on right 
+   separately
+ * `lfp_tfa_cfg.compare.reach_hands = nan;` ignore space label (trial with
+any acquired target position is combined)
+
+`lfp_tfa_cfg.compare.exclude_handspace` - hand space combinations to be excluded from analysis
  This field should be a cell array with each element containing the hand and space label to be excluded
  If no hand-space conditions are to be excluded, leave empty
- Example:
- 1. lfp_tfa_cfg.compare.exclude_handspace = {'LR', 'RL'}; exclude left hand right space and right hand left space trials
- 2. lfp_tfa_cfg.compare.exclude_handspace = {'LL', 'RR'}; exclude left hand left space and right hand right space trials
- 3. lfp_tfa_cfg.compare.exclude_handspace = {'RL', 'RR'}; exclude right hand left space and right hand right space trials
- 4. lfp_tfa_cfg.compare.exclude_handspace = {}; no hand-space labels excluded from analysis
+
+ Example usage:
+ * lfp_tfa_cfg.compare.exclude_handspace = {'LR', 'RL'}; exclude left hand right space and right hand left space trials
+ * lfp_tfa_cfg.compare.exclude_handspace = {'LL', 'RR'}; exclude left hand left space and right hand right space trials
+ * lfp_tfa_cfg.compare.exclude_handspace = {'RL', 'RR'}; exclude right hand left space and right hand right space trials
+ * lfp_tfa_cfg.compare.exclude_handspace = {}; no hand-space labels excluded from analysis
+
 17. `lfp_tfa_cfg.compare.perturbations` - perturbations to be included in the analysis
  This field should be nan, 0, 1 or [0, 1]
+
  Examples:
- lfp_tfa_cfg.compare.perturbations = 0; analyse only pre-injection trials
- lfp_tfa_cfg.compare.perturbations = 1; analyse only post-injection trials
- lfp_tfa_cfg.compare.perturbations = [0, 1]; consider the pre-injection and post-injection trials separately
- lfp_tfa_cfg.compare.perturbations = nan; combine the trials with any perturbation value 
+ * lfp_tfa_cfg.compare.perturbations = 0; analyse only pre-injection trials
+ * lfp_tfa_cfg.compare.perturbations = 1; analyse only post-injection trials
+ * lfp_tfa_cfg.compare.perturbations = [0, 1]; consider the pre-injection and post-injection trials separately
+ * lfp_tfa_cfg.compare.perturbations = nan; combine the trials with any perturbation value 
+
 18. `lfp_tfa_cfg.diff_condition` - differences in conditions to be analysed for LFP time frequency spectrogram and LFP-LFP phase synchronization measures
+
  This field should be a cell array, with each entry being another cell array. Each entry should specify the condition to 
  be compared and the respective values. For example, `lfp_tfa_cfg.diff_condition(1) = {{'perturbation', {0, 1}}};` would 
  compare post- and pre-injection trials (make a plot of Post - Pre). Two comparisons can be nested. For example, 
@@ -114,45 +125,58 @@ Set `lfp_tfa_cfg.ref_hemisphere` to recorded hemishere for ipsi lateral and cont
  pre-injection trials among instructed trials and choice trials separately and then compute a difference between these. 
  i.e., Choice(Post - Pre) - Instructed(Post - Pre). Currently differences can be calculated between choices and 
  perturbations. 
-19. `lfp_tfa_cfg.trialinfo.start_state` - ID of the reference state which indicates start of a trial
- Example:
- `lfp_tfa_cfg.trialinfo.start_state = lfp_tfa_states.FIX_ACQ;` reference for  trial start is the onset of fixation 
+
+19. `lfp_tfa_cfg.trialinfo.start_state` - ID of the reference state which indicates start of a trial. 
+ 
+Example:
+ * `lfp_tfa_cfg.trialinfo.start_state = lfp_tfa_states.FIX_ACQ;` reference for  trial start is the onset of fixation 
  acquisition
+
 20. `lfp_tfa_cfg.trialinfo.ref_tstart` - offset to be considered from the onset of trial start reference state for 
- calculating the trial start time
- i.e., trial start time = onset of trial start state + start offset
+ calculating the trial start time. i.e., trial start time = onset of trial start state + start offset
+ 
  Examples: 
- 1. `lfp_tfa_cfg.trialinfo.ref_tstart = -0.5;` trial start time = onset time of lfp_tfa_cfg.trialinfo.start_state - 0.5
- 2. `lfp_tfa_cfg.trialinfo.ref_tstart = 0.5;` trial start time = onset time of lfp_tfa_cfg.trialinfo.start_state + 0.5
+ * `lfp_tfa_cfg.trialinfo.ref_tstart = -0.5;` trial start time = onset time of lfp_tfa_cfg.trialinfo.start_state - 0.5
+ * `lfp_tfa_cfg.trialinfo.ref_tstart = 0.5;` trial start time = onset time of lfp_tfa_cfg.trialinfo.start_state + 0.5
+
 21. `lfp_tfa_cfg.trialinfo.end_state` - ID of the reference state which indicates start of a trial
+
  Example:
- lfp_tfa_cfg.trialinfo.end_state = lfp_tfa_states.TAR_HOL; reference state for trial start is the onset of target hold
-22. `lfp_tfa_cfg.trialinfo.ref_tend` - offset to be considered from the onset of trial end reference state for calculating the trial end time
- i.e., trial end time = onset of trial end state + end offset
+ * `lfp_tfa_cfg.trialinfo.end_state = lfp_tfa_states.TAR_HOL;` reference state for trial start is the onset of target hold
+
+22. `lfp_tfa_cfg.trialinfo.ref_tend` - offset to be considered from the onset of trial end reference state for calculating the trial end time. i.e., trial end time = onset of trial end state + end offset
+ 
  Example:
- 1. `lfp_tfa_cfg.trialinfo.ref_tend = 0.5;` trial start time = onset time of lfp_tfa_cfg.trialinfo.end_state + 0.5;
- 2. `lfp_tfa_cfg.trialinfo.ref_tend = -0.5;` trial start time = onset time of lfp_tfa_cfg.trialinfo.end_state - 0.5
+ * `lfp_tfa_cfg.trialinfo.ref_tend = 0.5;` trial start time = onset time of lfp_tfa_cfg.trialinfo.end_state + 0.5;
+ * `lfp_tfa_cfg.trialinfo.ref_tend = -0.5;` trial start time = onset time of lfp_tfa_cfg.trialinfo.end_state - 0.5
 
 Following settings are used for `ft_freqanalysis `in FieldTrip toolbox, see [ft_freqanalysis](http://www.fieldtriptoolbox.org/reference/ft_freqanalysis/) for more details
+
 23. `lfp_tfa_cfg.tfr.method` - method for calculating the LFP power spectra
 This can be 'mtmconvol' or 'wavelet'. This field will be used as `cfg.method` for ft_freqanalysis
+
  Example:
- 1. `lfp_tfa_cfg.tfr.method = 'wavelet';`  implements wavelet time frequency transformation (using Morlet wavelets) based 
+ * `lfp_tfa_cfg.tfr.method = 'wavelet';`  implements wavelet time frequency transformation (using Morlet wavelets) based 
  on multiplication in the frequency domain.
- 2. `lfp_tfa_cfg.tfr.method = 'mtmconvol';` implements multitaper time-frequency transformation based on multiplication in 
+ * `lfp_tfa_cfg.tfr.method = 'mtmconvol';` implements multitaper time-frequency transformation based on multiplication in 
  the frequency domain
+
 24. `lfp_tfa_cfg.tfr.foi` - frequencies of interest (in Hz). This will be used as `cfg.foi` for `ft_freqanalysis`
+ 
  Example
  * lfp_tfa_cfg.tfr.foi = logspace(log10(2), log10(120), 60); 60 log-spaced frequencies from 2Hz to 120 Hz
  * lfp_tfa_cfg.tfr.foi = 2:2:100; Frequencies from 2HZ to 100Hz in a step of 2Hz
+
 25. `lfp_tfa_cfg.tfr.timestep` - number of lfp samples to step for the sliding time window. This field will be used to define the `cfg.toi` for `ft_freqanalysis`
-Example:
+ 
+ Example:
  * `lfp_tfa_cfg.tfr.timestep  = 25;`  the sliding time window steps by an amount equal to 25 lfp samples. 
 
 26. `lfp_tfa_cfg.tfr.width` - width of the wavelets in number of cycles (For method = 'wavelet', Ignored for other methods)
 
 Making the value smaller will increase the temporal resolution at the expense of frequency resolution and vice versa. Wavelet duration = width / F / pi (F = frequency), i.e., wavelet duration decreases with frequency
 For example, if width = 6, and considered frequency F = 30 Hz, wavelet duration = 6/30/pi = 0.0637 s
+
 Example usage: 
  * `lfp_tfa_cfg.tfr.width = 6;` wavelet of width 6 cycles 
 
@@ -163,14 +187,15 @@ Taper can be 'dpss', 'hanning' or many others
  * 'dpss' - multiple tapers based on discrete prolate spheroidal sequences (DPSS), also known as the Slepian sequence
 
 28. `lfp_tfa_cfg.tfr.tapsmofrq` - the width of frequency smoothing in Hz (= fw). Note that 4 Hz smoothing means plus-minus 4 Hz, i.e. a 8 Hz smoothing box. This field should be a vector of size 1 x numfoi (Used only when `lfp_tfa_cfg.tfr.method = 'mtmconvol';`, Leave empty for lfp_tfa_cfg.tfr.method= 'wavelet')
+
  Example usage: 
  * `lfp_tfa_cfg.tfr.tapsmofrq  = 0.4 *cfg.foi;` the smoothing will increase with frequency.
 
 29. `lfp_tfa_cfg.tfr.t_ftimwin` - length of the sliding time-window in seconds (= tw). Should be vector of length 1 x numfoi. Following relation must hold: 
 
-K = 2twfw-1, where K is required to be larger than 0,  K is the number of tapers applied
+ K = 2twfw-1, where K is required to be larger than 0,  K is the number of tapers applied
 
-Example usage:
+ Example usage:
  * `lfp_tfa_cfg.tfr.t_ftimwin  = 5./cfg.foi;`  5 cycles per window window length decreases with frequency
 
 30. `lfp_tfa_cfg.sync.measure` - measure of LFP-LFP phase synchronization. Can be only 'ppc' currently. `lfp_tfa_cfg.sync.measure = 'ppc';` calculates pairwise phase consistency. This entry will be used as `cfg.method` for performing `ft_connectivityanalysis`. 
@@ -212,14 +237,15 @@ A trial is rejected if in the LFP time frequency spectrogram,  at least half of 
 Following settings are used for baseline power calculation and power normalization
 
 40. `lfp_tfa_cfg.baseline_ref_state` - ID of the reference state around which baseline should be considered, see  `lfp_tfa_global_define_states`
-Examples
+ 
+ Examples
  * `lfp_tfa_cfg.baseline_ref_state = lfp_tfa_states.CUE_ON;` considers cue onset as the reference state for baseline 
  period
  * `lfp_tfa_cfg.baseline_ref_state = ''; ` consider the whole trial period for baseline
 
 41. `lfp_tfa_cfg.baseline_ref_period` - time period of interest relative to onset of baseline_ref_state for baseline power calculation. If lfp_tfa_cfg.baseline_ref_state = '', lfp_tfa_cfg.baseline_ref_period is set to 'trial' indicating that the complete trial period will be used for baseline power calculation. Otherwise, the user needs to set a time period to be considered relative to onset of baseline_ref_state 
 
-Example usage:
+ Example usage:
  * `lfp_tfa_cfg.baseline_ref_period = [-0.5 -0.1];` considers the time period -0.5 s to -0.1 s from the onset of 
  baseline_ref_state (i.e., if lfp_tfa_cfg.baseline_ref_state = lfp_tfa_states.CUE_ON, time period from -0.5 s to -0.1s 
  from the cue onset is considered as baseline period)
@@ -227,7 +253,7 @@ Example usage:
 42. `lfp_tfa_cfg.baseline_perturbation` - which perturbation blocks to be considered for baseline power calculation
 If only pre-injection or only post-injection block are analysed, baseline power is calculated from the analysed perturbation block. If both pre- and post-injection blocks are analysed, the perturbation block(s) to be used for baseline power calculation should be set in this field. 
 
-Example usage:
+ Example usage:
  * lfp_tfa_cfg.baseline_perturbation = 0; only perturbation block 0 (pre-injection) is used for baseline power calculation
  * lfp_tfa_cfg.baseline_perturbation = [0, 2]; combines perturbation blocks 0 (pre-injection) and 2 (post-injection), but 
    is not recommended since it does not help in comparing the pre- and post-injection effects
@@ -235,14 +261,15 @@ Example usage:
 
 43. `lfp_tfa_cfg.baseline_use_choice_trial` - whether to consider choice (1) or instructed trials (0) in baseline power  calculation. If only instructed or only choice trials are analysed, the analysed choice will be used for baseline power. If both instructed and choice trials are analysed, which choice(s) of trials to be used for baseline power should be specified in this field. 
 
-Example usage: 
+ Example usage: 
  * `lfp_tfa_cfg.baseline_use_choice_trial = 0;` consider only instructed trials
  * `lfp_tfa_cfg.baseline_use_choice_trial = 1;` consider only choice trials
  * `lfp_tfa_cfg.baseline_use_choice_trial = [0, 1];` consider both instructed and choice trials
 
 44. `lfp_tfa_cfg.analyse_states` - define the time windows arounds the state onsets to analyse for LFP time frequency spectrograms, evoked LFP response and LFP-LFP phase synchronization
 
-This field must be a Nx4 cell array, N = number of windows to analyse. Each row corresponds to one state and contain following elements
+ This field must be a Nx4 cell array, N = number of windows to analyse. Each row corresponds to one state and contain 
+ following elements
  * ID of state around whose onset the window is referenced, see lfp_tfa_global_states, Example:  lfp_tfa_states.CUE_ON
  * Name of the reference state (window) - string (used for labeling purposes in plots) eg: 'Cue'
  * Start time offset - offset in seconds from reference state onset for the start of time window. i.e., start time = 
@@ -250,8 +277,8 @@ This field must be a Nx4 cell array, N = number of windows to analyse. Each row 
  * End time offset - offset in seconds from ref. state onset for end of time window. i.e., end time = Ref. state onset 
  time + end time offset
 
-Example usage: 
-* `lfp_tfa_cfg.analyse_states = {lfp_tfa_states.CUE_ON,    'Cue',      -0.5,   0.9;...`
+ Example usage: 
+ * `lfp_tfa_cfg.analyse_states = {lfp_tfa_states.CUE_ON,    'Cue',      -0.5,   0.9;...`
                              `lfp_tfa_states.REA_INI,    'Reach',    -0.3,   0.5};`
 
 45. `lfp_tfa_cfg.analyse_epochs` - define the epochs to analyse for LFP power spectrum. Must be a Nx4 cell array, N = number of epochs to analyse
@@ -275,10 +302,10 @@ Example usage:
 
 46. `lfp_tfa_cfg.mintrials_percondition` - minimum number of trials per condition to be satisfied to consider a site for averaging. If for a site, for any condition, the  number of valid (non-noisy) trials is less than mintrials_percondition, the site is not considered for averaging. Set lfp_tfa_cfg.mintrials_percondition = 1 to consider a site if at least one valid trial is obtained (keep minimum value of 1)
 
-Example usage:
+ Example usage:
  * `lfp_tfa_cfg.mintrials_percondition = 5;` consider those sites with atleast 5 trials for each condition
 
-By condition, we mean a combination of choice/instruscted, pre/post-injection, type and effector, and hand-space
+ Note: By condition, we mean a combination of choice/instruscted, pre/post-injection, type and effector, and hand-space
 
 47. `lfp_tfa_cfg.baseline_method` - method to be used for baseline normalization. This field can take values 'zscore', 'relchange', 'subtraction', or 'division'
 
@@ -296,6 +323,7 @@ By condition, we mean a combination of choice/instruscted, pre/post-injection, t
  * 'sessions' - average the session averages (a session average is the average of site averages within a session)
  * 'sites' - average across sites, regardless of which session they come from. 
 
-Example usage: 
- * `lfp_tfa_cfg.compute_avg_across = {'sessions', 'sites'};`  compute both averages across session averages and across site averages
+ Example usage: 
+ * `lfp_tfa_cfg.compute_avg_across = {'sessions', 'sites'};`  compute both averages across session averages and across 
+   site averages
 

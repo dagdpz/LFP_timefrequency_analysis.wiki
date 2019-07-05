@@ -8,16 +8,15 @@ This document walks through the time frequency analysis pipeline for LFP. It foc
 
 This section explains the settings to be configured for running the LFP time frequency analysis. All settings which can be configured are saved inside a structure called `lfp_tfa_cfg` which is set by the function `lfp_tfa_define_settings`. The different fields of the structure are
 
-1. `lfp_tfa_cfg.version` - a version to be defined for the analysis. This can be a user defined string to indicate the version of the analysis. The analysis results will be stored in different folders for different versions. Therefore, if same settings has to be applied for two analyses, a different value can be set as `lfp_tfa_cfg.version`
-2. `lfp_tfa_cfg.info_filepath` - absolute path to the sorted neurons excel file, from which information about sessions and
- individual sites can be obtained (for future use)
-3. `lfp_tfa_cfg.use_datasets` - dataset to be used for analysis, see entry **Set** in the sorted neurons excel file
+1. **`lfp_tfa_cfg.version`** - a version to be defined for the analysis. This can be a user defined string to indicate the version of the analysis. The analysis results will be stored in different folders for different versions. Therefore, if same settings has to be applied for two analyses, a different value can be set as `lfp_tfa_cfg.version`
+2. **`lfp_tfa_cfg.info_filepath`** - absolute path to the sorted neurons excel file, from which information about sessions and individual sites can be obtained (for future use)
+3. **`lfp_tfa_cfg.use_datasets`** - dataset to be used for analysis, see entry **Set** in the sorted neurons excel file
  only those sessions belonging to **Set** = `lfp_tfa_cfg.use_datasets` will be used for analysis
-4. `lfp_tfa_cfg.results_folder` - absolute path to the folder where the results of analysis should be stored. The results will be stored under a sub-sub folder below `lfp_tfa_cfg.results_folder`, which can be found as `lfp_tfa_cfg.results_folder`\[current date]\ver_'`lfp_tfa_cfg.version`'. For example, if 
+4. **`lfp_tfa_cfg.results_folder`** - absolute path to the folder where the results of analysis should be stored. The results will be stored under a sub-sub folder below `lfp_tfa_cfg.results_folder`, which can be found as `lfp_tfa_cfg.results_folder`\[current date]\ver_'`lfp_tfa_cfg.version`'. For example, if 
 `lfp_tfa_cfg.results_folder = 'Y:\Personal\Sarath\Results\LFP_TFA_Results';` and 
 `lfp_tfa_cfg.version = 'Linus_inactivation'` and current date is 04-Jul-2019
 then results will be stored under 'Y:\Personal\Sarath\Results\LFP_TFA_Results\04-Jul-2019\ver_Linus_inactivation'
-5. `lfp_tfa_cfg.session_info` - info about sessions to be analysed
+5. **`lfp_tfa_cfg.session_info`** - info about sessions to be analysed
  should be a 1 x N struct, N = number of sessions to analyse
  Each struct element the struct should contain the following fields:
        Monkey:         name of monkey (string)

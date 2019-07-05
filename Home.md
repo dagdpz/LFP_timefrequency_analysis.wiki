@@ -240,7 +240,7 @@ Example usage:
  * `lfp_tfa_cfg.baseline_use_choice_trial = 1;` consider only choice trials
  * `lfp_tfa_cfg.baseline_use_choice_trial = [0, 1];` consider both instructed and choice trials
 
-44. `lfp_tfa_cfg.analyse_states` - define the time windows arounds the state onsets to analyse for LFP time frequency spectrograms and evoked LFP response
+44. `lfp_tfa_cfg.analyse_states` - define the time windows arounds the state onsets to analyse for LFP time frequency spectrograms, evoked LFP response and LFP-LFP phase synchronization
 
 This field must be a Nx4 cell array, N = number of windows to analyse. Each row corresponds to one state and contain following elements
  * ID of state around whose onset the window is referenced, see lfp_tfa_global_states, Example:  lfp_tfa_states.CUE_ON
@@ -253,6 +253,25 @@ This field must be a Nx4 cell array, N = number of windows to analyse. Each row 
 Example usage: 
 * `lfp_tfa_cfg.analyse_states = {lfp_tfa_states.CUE_ON,    'Cue',      -0.5,   0.9;...`
                              `lfp_tfa_states.REA_INI,    'Reach',    -0.3,   0.5};`
+
+45. `lfp_tfa_cfg.analyse_epochs` - define the epochs to analyse for LFP power spectrum. Must be a Nx4 cell array, N = number of epochs to analyse
+
+Each row corresponds to one epoch and contain following elements: 
+ * Identifier of state whose onset to which the epoch is referred, see `lfp_tfa_global_states`, Example:  `lfp_tfa_states.CUE_ON`
+ * Name of the epoch - string (used for labeling purposes in plots) eg: 'FHol'
+ * Start time offset - offset in seconds from reference state onset for the epoch start. i.e., Epoch start time = 
+   Reference state onset time + Start time offset
+ * End time offset - offset in seconds from ref. state onset for epoch end
+% Epoch end time = Ref. state onset time + end time offset
+
+Example usage: 
+ * `lfp_tfa_cfg.analyse_epochs = {lfp_tfa_states.CUE_ON,     'FHol',    -0.3 ,    0  ;...
+                                  lfp_tfa_states.CUE_ON,     'Cue' ,    0.05 ,    0.2 ; ...
+                                  lfp_tfa_states.DEL_PER,    'EDel',    0.3 ,     0.6 ; ...
+                                  lfp_tfa_states.TAR_ACQ,    'Del',     -0.3 ,    0  ; ...
+                                  lfp_tfa_states.REA_INI,    'PreR',    -0.3 ,    -0.05 ; ...
+                                  lfp_tfa_states.REA_END,    'PeriR',   -0.2 ,    0.2 ; ...
+                                  lfp_tfa_states.SUCCESS,    'THol',    -0.3 ,    0    };`
 
 2. `data_folder` - folder which contains the LFP data (in the format same as Lukas' pipeline, eg: sites_Linus_20160722.mat)
 3. `trialinfo.start_state` - ID of the state which marks the beginning of a trial period

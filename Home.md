@@ -29,7 +29,7 @@ then results will be stored under 'Y:\Personal\Sarath\Results\LFP_TFA_Results\04
            integer - only one block (whose block number is specified by the given integer) is considered for post- 
            injection
            integer array - all blocks from integer array are considered as post-injection
-6. `lfp_tfa_cfg.analyses` - what kind of analyses should be performed on LFP data
+6. **`lfp_tfa_cfg.analyses`** - what kind of analyses should be performed on LFP data
 This field should be a cell array of strings 
  Currently supported analyses are 'tfs', 'evoked', 'pow', and 'sync'
        'tfs'       - LFP time frequency spectrogram average for given conditions and time windows

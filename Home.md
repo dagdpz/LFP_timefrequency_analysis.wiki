@@ -11,6 +11,7 @@ This section explains the settings to be configured for running the LFP time fre
 ### Settings for data folders
 
 **`lfp_tfa_cfg.results_folder`** - absolute path to the folder where the results of analysis should be stored. 
+
 **`lfp_tfa_cfg.version`** - a version to be defined for the analysis. This can be a user defined string to indicate the version of the analysis. The analysis results will be stored in different folders for different versions. Therefore, if same settings has to be applied for two analyses, a different value can be set as `lfp_tfa_cfg.version`. The results will be stored under a sub folder below `lfp_tfa_cfg.results_folder`, which can be found as `lfp_tfa_cfg.results_folder`\`lfp_tfa_cfg.version`. For example, if 
 `lfp_tfa_cfg.results_folder = 'Y:\Personal\Sarath\Results\LFP_TFA_Results'` and 
 `lfp_tfa_cfg.version = 'Linus_inactivation'` then results will be stored under 'Y:\Personal\Sarath\Results\LFP_TFA_Results\04-Jul-2019\ver_Linus_inactivation'

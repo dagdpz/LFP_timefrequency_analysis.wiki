@@ -19,7 +19,10 @@ This section explains the settings to be configured for running the LFP time fre
 **`lfp_tfa_cfg.process_LFP`** - whether to calculate the LFP time frequency spectrograms and noise trial detection. If the time frequency spectrograms for the given sessions were already calculated, it can be reused by setting 'lfp_tfa_cfg.proc_lfp_folder' as the folder where the results are stored. In this case, set this variable to false. If this variable is set to false, but the LFP time frequency spectrograms are not available in the specified folder in 'lfp_tfa_cfg.proc_lfp_folder', the time frequency spectrograms will be calculated and stored in  lfp_tfa_cfg.results_folder.  If the time frequency spectrograms should be computed newly, set this variable to true. 
 
 **`lfp_tfa_cfg.proc_lfp_folder`** - folder where the results of LFP time frequency spectrograms are stored
-    Example: `lfp_tfa_cfg.proc_lfp_folder = 'Y:\Personal\Sarath\Results\LFP_TFA_Results\04-Jul-2019\ver_Linus_inactivation\Processed LFP'`;
+
+    Example: 
+
+        `lfp_tfa_cfg.proc_lfp_folder = 'Y:\Personal\Sarath\Results\LFP_TFA_Results\04-Jul-2019\ver_Linus_inactivation\Processed LFP'`;
 
 **`lfp_tfa_cfg.info_filepath`** - absolute path to the sorted neurons excel file, from which information about sessions and individual sites can be obtained (for future use)
 
@@ -29,15 +32,11 @@ This section explains the settings to be configured for running the LFP time fre
 **`lfp_tfa_cfg.session_info`** - info about sessions to be analysed
 should be a 1 x N struct, N = number of sessions to analyse. Each struct element the struct should contain the following fields:
 
-       Monkey:         name of monkey (string)
-
-       Date:           recording date (string of format YYYYMMDD)
-
-       Input_file:     Absolute path to the file containing LFP data for the session
-
-       Preinj_blocks:  Blocks to be considered for pre-injection, typically 0
-
-       Postinj_blocks: Blocks to be considered for post-injection, can be integer, array of integers, 'all' or 'allbutone'
+* Monkey:         name of monkey (string)
+* Date:           recording date (string of format YYYYMMDD)
+* Input_file:     Absolute path to the file containing LFP data for the session
+* Preinj_blocks:  Blocks to be considered for pre-injection, typically 0
+* Postinj_blocks: Blocks to be considered for post-injection, can be integer, array of integers, 'all' or 'allbutone'
  
            'all' - all post-injection blocks will be combined
 
@@ -51,26 +50,23 @@ should be a 1 x N struct, N = number of sessions to analyse. Each struct element
 **`lfp_tfa_cfg.analyses`** - what kind of analyses should be performed on LFP data
 This field should be a cell array of strings. Currently supported analyses are 'tfs', 'evoked', 'pow', and 'sync'. 
 
-       'tfs'       - LFP time frequency spectrogram average for given conditions and time windows
-
-       'evoked'    - LFP evoked response average for given conditions and time windows
-
-       'pow'       - LFP power spectrum average for given conditions and epochs
-
-       'sync'      - LFP-LFP phase synchronization measure for given conditions and time windows
+* 'tfs'       - LFP time frequency spectrogram average for given conditions and time windows
+* 'evoked'    - LFP evoked response average for given conditions and time windows
+* 'pow'       - LFP power spectrum average for given conditions and epochs
+* 'sync'      - LFP-LFP phase synchronization measure for given conditions and time windows
 
 **`lfp_tfa_cfg.compare.targets`** - targets to be included in the analysis. This field should be a cell array of strings which indicate the target names. The target names should be same as the target field in the LFP data structure. Those targets which are not in the analysed sessions will be ignored
 
 Example:
   
-  `lfp_tfa_cfg.compare.targets = {'MIPa_R', 'MIPa_L', 'dPul_R', 'dPul_L'}; `
+        `lfp_tfa_cfg.compare.targets = {'MIPa_R', 'MIPa_L', 'dPul_R', 'dPul_L'}; `
 
 **`lfp_tfa_cfg.compare.target_pairs`** - target pairs to be included for LFP-LFP sychronization. 
 This field is only required if `lfp_tfa_cfg.analyses` contains 'sync'. This field should be a 1xN cell array of 1x2 cell array of strings which indicate the target pairs between which the LFP-LFP phase synchronization should be calculated
 
 Example:
     
-  `lfp_tfa_cfg.compare.target_pairs = {{'MIP_R', 'MIP_R'}, {'MIP_R', 'MIP_L'}, {'MIP_L', 'MIP_L'}}; `
+        `lfp_tfa_cfg.compare.target_pairs = {{'MIP_R', 'MIP_R'}, {'MIP_R', 'MIP_L'}, {'MIP_L', 'MIP_L'}}; `
 
 **`lfp_tfa_cfg.ref_hemisphere`** - reference hemisphere for hand-space labelling. This field can take values 'R' (for right hemisphere) or 'L' (for left hemisphere). `lfp_tfa_cfg.ref_hemisphere` is used for labeling contra- and ipsi- hand and space. Set `lfp_tfa_cfg.ref_hemisphere` to lesioned hemisphere for ipsilesional and contralesional labeling. Set `lfp_tfa_cfg.ref_hemisphere` to recorded hemisphere for ipsi lateral and contra lateral labeling
 
@@ -87,11 +83,11 @@ Note: By condition, we mean a combination of choice/instruscted, pre/post-inject
  
   Example: 
    
-  `lfp_tfa_cfg.compare.types = [4];` - only analyse trials with type = 4
+       `lfp_tfa_cfg.compare.types = [4];` - only analyse trials with type = 4
   
-  `lfp_tfa_cfg.compare.types = [4, 2];` - analyse trials with type = 4 and type = 2 separately
+       `lfp_tfa_cfg.compare.types = [4, 2];` - analyse trials with type = 4 and type = 2 separately
  
-  `lfp_tfa_cfg.compare.types = nan;` - Ignore trial type (trials with any type value are combined)
+       `lfp_tfa_cfg.compare.types = nan;` - Ignore trial type (trials with any type value are combined)
 
 **`lfp_tfa_cfg.compare.effectors`** - effectors to be included in the analysis
  This field should be a vector of integers specifying the effectors to be included in analysis. 

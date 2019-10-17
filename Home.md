@@ -84,7 +84,8 @@ Note: By condition, we mean a combination of choice/instruscted, pre/post-inject
 **`lfp_tfa_cfg.compare.types`** - trial types to be included in the analysis
  This field should be a vector of integers specifying the types to be analysed. 
  Entries should be same as one of the type specified in the 'type' field in the input LFP data
- Example: 
+ 
+  Example: 
    
   `lfp_tfa_cfg.compare.types = [4];` - only analyse trials with type = 4
   
@@ -95,23 +96,38 @@ Note: By condition, we mean a combination of choice/instruscted, pre/post-inject
 **`lfp_tfa_cfg.compare.effectors`** - effectors to be included in the analysis
  This field should be a vector of integers specifying the effectors to be included in analysis. 
  Entries should be same as one of the type specified in the 'effector' field in the input LFP data
+ 
  Example: 
- * `lfp_tfa_cfg.compare.types = [4];` - analyse only trials with effector = 4
- * `lfp_tfa_cfg.compare.types = [4, 6];` - analyse trials with effector = 4 and effector = 6 separately
- * `lfp_tfa_cfg.compare.types = nan;` - Ignore effector (trials with any effector value are combined)
+ 
+  `lfp_tfa_cfg.compare.types = [4];` - analyse only trials with effector = 4
+ 
+  `lfp_tfa_cfg.compare.types = [4, 6];` - analyse trials with effector = 4 and effector = 6 separately
+  
+  `lfp_tfa_cfg.compare.types = nan;` - Ignore effector (trials with any effector value are combined)
+
 **`lfp_tfa_cfg.compare.choice_trials`** - which type of choice trials are to be included in the analysis
+ 
  Examples:
- * `lfp_tfa_cfg.compare.choice_trials = 0;`  analyse only instructed trials
- * `lfp_tfa_cfg.compare.choice_trials = 1;`  analyse only choice trials
- * `lfp_tfa_cfg.compare.choice_trials = [0, 1];` - analyse choice and instructed trials separately
- * `lfp_tfa_cfg.compare.choice_trials = nan;` - ignore choice (both choice and instructed trials are combined)
-**`lfp_tfa_cfg.compare.reach_hands`** - reach hands to be included for analysis
- This field can contain only values 'R', 'L' or nan
+
+ `lfp_tfa_cfg.compare.choice_trials = 0;`  analyse only instructed trials
+
+ `lfp_tfa_cfg.compare.choice_trials = 1;`  analyse only choice trials
+
+ `lfp_tfa_cfg.compare.choice_trials = [0, 1];` - analyse choice and instructed trials separately
+
+ `lfp_tfa_cfg.compare.choice_trials = nan;` - ignore choice (both choice and instructed trials are combined)
+
+**`lfp_tfa_cfg.compare.reach_hands`** - reach hands to be included for analysis. This field can contain only values 'R', 'L' or nan. 
+
  Examples: 
- * `lfp_tfa_cfg.compare.reach_hands = {'L'};` include only those trials in which reach hand is left
- * `lfp_tfa_cfg.compare.reach_hands = {'R'};` include only those trials in which reach hand is right
- * `lfp_tfa_cfg.compare.reach_hands = {'L', 'R'};` analyse the trials in which reach hand is left and right separately
- * `lfp_tfa_cfg.compare.reach_hands = nan;` ignore hand label (trial with any hand label is combined)
+
+  `lfp_tfa_cfg.compare.reach_hands = {'L'};` include only those trials in which reach hand is left
+  
+  `lfp_tfa_cfg.compare.reach_hands = {'R'};` include only those trials in which reach hand is right
+
+  `lfp_tfa_cfg.compare.reach_hands = {'L', 'R'};` analyse the trials in which reach hand is left and right separately
+
+  `lfp_tfa_cfg.compare.reach_hands = nan;` ignore hand label (trial with any hand label is combined)
 
 **`lfp_tfa_cfg.compare.reach_spaces`** - reach space to be included for analysis
  This field should be nan or a cell array that contain only values 'R', 'L'

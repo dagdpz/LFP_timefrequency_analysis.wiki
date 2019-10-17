@@ -27,9 +27,7 @@ This section explains the settings to be configured for running the LFP time fre
  only those sessions belonging to **Set** = `lfp_tfa_cfg.use_datasets` will be used for analysis
 
 **`lfp_tfa_cfg.session_info`** - info about sessions to be analysed
- should be a 1 x N struct, N = number of sessions to analyse
-
- Each struct element the struct should contain the following fields:
+should be a 1 x N struct, N = number of sessions to analyse. Each struct element the struct should contain the following fields:
 
        Monkey:         name of monkey (string)
 
@@ -51,26 +49,29 @@ This section explains the settings to be configured for running the LFP time fre
            integer array - all blocks from integer array are considered as post-injection
 
 **`lfp_tfa_cfg.analyses`** - what kind of analyses should be performed on LFP data
-This field should be a cell array of strings 
- Currently supported analyses are 'tfs', 'evoked', 'pow', and 'sync'
+This field should be a cell array of strings. Currently supported analyses are 'tfs', 'evoked', 'pow', and 'sync'. 
+
        'tfs'       - LFP time frequency spectrogram average for given conditions and time windows
+
        'evoked'    - LFP evoked response average for given conditions and time windows
+
        'pow'       - LFP power spectrum average for given conditions and epochs
-       'sync'      - LFP-LFP phase synchronization measure for given conditions and
-           time windows
-**`lfp_tfa_cfg.compare.targets`** - targets to be included in the analysis
-This field should be a cell array of strings which indicate the target names. The target names should be same as the target field in the LFP data structure. Those targets which are not in the analysed sessions will be ignored
- Example:
-     `lfp_tfa_cfg.compare.targets = {'MIPa_R', 'MIPa_L', 'dPul_R', 'dPul_L'}; `
+
+       'sync'      - LFP-LFP phase synchronization measure for given conditions and time windows
+
+**`lfp_tfa_cfg.compare.targets`** - targets to be included in the analysis. This field should be a cell array of strings which indicate the target names. The target names should be same as the target field in the LFP data structure. Those targets which are not in the analysed sessions will be ignored
+
+Example:
+* `lfp_tfa_cfg.compare.targets = {'MIPa_R', 'MIPa_L', 'dPul_R', 'dPul_L'}; `
+
 **`lfp_tfa_cfg.compare.target_pairs`** - target pairs to be included for LFP-LFP sychronization. 
 This field is only required if `lfp_tfa_cfg.analyses` contains 'sync'. This field should be a 1xN cell array of 1x2 cell array of strings which indicate the target pairs between which the LFP-LFP phase synchronization should be calculated
+
 Example:
-    `lfp_tfa_cfg.compare.target_pairs = {{'MIP_R', 'MIP_R'}, {'MIP_R', 'MIP_L'}, {'MIP_L', 'MIP_L'}}; `
-**`lfp_tfa_cfg.ref_hemisphere`** - reference hemisphere for hand-space labelling
-This field can take values 'R' (for right hemisphere) or 'L' (for left hemisphere)
-`lfp_tfa_cfg.ref_hemisphere` is used for labeling contra- and ipsi- hand and space
-Set `lfp_tfa_cfg.ref_hemisphere` to lesioned hemisphere for ipsilesional and contralesional labeling
-Set `lfp_tfa_cfg.ref_hemisphere` to recorded hemisphere for ipsi lateral and contra lateral labeling
+    * `lfp_tfa_cfg.compare.target_pairs = {{'MIP_R', 'MIP_R'}, {'MIP_R', 'MIP_L'}, {'MIP_L', 'MIP_L'}}; `
+
+**`lfp_tfa_cfg.ref_hemisphere`** - reference hemisphere for hand-space labelling. This field can take values 'R' (for right hemisphere) or 'L' (for left hemisphere). `lfp_tfa_cfg.ref_hemisphere` is used for labeling contra- and ipsi- hand and space. Set `lfp_tfa_cfg.ref_hemisphere` to lesioned hemisphere for ipsilesional and contralesional labeling. Set `lfp_tfa_cfg.ref_hemisphere` to recorded hemisphere for ipsi lateral and contra lateral labeling
+
 **`lfp_tfa_cfg.random_seed`** - random seed for random number generator for reproducibility (for future use)
 
 

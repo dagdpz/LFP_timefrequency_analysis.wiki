@@ -1,12 +1,14 @@
 Welcome to the LFP_timefrequency_analysis wiki!
 
-# LFP time frequency analysis
+# LFP time frequency analysis 
 
 This document walks through the time frequency analysis pipeline for LFP. It focuses on the settings, process flow and organization of data structures
 
 ## Settings
 
-This section explains the settings to be configured for running the LFP time frequency analysis. All settings which can be configured are saved inside a structure called `lfp_tfa_cfg` which is set by the function `lfp_tfa_define_settings`. The different fields of the structure are
+This section explains the settings to be configured for running the LFP time frequency analysis. All settings which can be configured are saved inside a structure called `lfp_tfa_cfg` which is set by the function `lfp_tfa_define_settings`. 
+
+### Settings for data folders
 
 * **`lfp_tfa_cfg.results_folder`** - absolute path to the folder where the results of analysis should be stored. 
 * **`lfp_tfa_cfg.version`** - a version to be defined for the analysis. This can be a user defined string to indicate the version of the analysis. The analysis results will be stored in different folders for different versions. Therefore, if same settings has to be applied for two analyses, a different value can be set as `lfp_tfa_cfg.version`. The results will be stored under a sub folder below `lfp_tfa_cfg.results_folder`, which can be found as `lfp_tfa_cfg.results_folder`\`lfp_tfa_cfg.version`. For example, if 
@@ -55,7 +57,7 @@ Set `lfp_tfa_cfg.ref_hemisphere` to recorded hemisphere for ipsi lateral and con
 * **`lfp_tfa_cfg.random_seed`** - random seed for random number generator for reproducibility (for future use)
 
 
-## Settings for trial conditions
+### Settings for trial conditions
 
 Note: By condition, we mean a combination of choice/instruscted, pre/post-injection, type and effector, and hand-space
 
@@ -159,7 +161,7 @@ Example:
  * `lfp_tfa_cfg.trialinfo.ref_tend = 0.5;` trial start time = onset time of lfp_tfa_cfg.trialinfo.end_state + 0.5;
  * `lfp_tfa_cfg.trialinfo.ref_tend = -0.5;` trial start time = onset time of lfp_tfa_cfg.trialinfo.end_state - 0.5
 
-## Settings for time frequency spectrogram calculations
+### Settings for time frequency spectrogram calculations
 
 Following settings are used for `ft_freqanalysis `in FieldTrip toolbox, see [ft_freqanalysis](http://www.fieldtriptoolbox.org/reference/ft_freqanalysis/) for more details
 
@@ -211,19 +213,23 @@ Taper can be 'dpss', 'hanning' or many others
  Example usage:
  * `lfp_tfa_cfg.tfr.t_ftimwin  = 5./cfg.foi;`  5 cycles per window window length decreases with frequency
 
-## Settings for LFP-LFP phase synchronization measure
+### Settings for LFP-LFP phase synchronization measure
 
-30. `lfp_tfa_cfg.sync.measure` - measure of LFP-LFP phase synchronization. Can be only 'ppc' currently. `lfp_tfa_cfg.sync.measure = 'ppc';` calculates pairwise phase consistency. This entry will be used as `cfg.method` for performing `ft_connectivityanalysis`. 
+* **`lfp_tfa_cfg.sync.measure`** - measure of LFP-LFP phase synchronization. Can be only 'ppc' currently. `lfp_tfa_cfg.sync.measure = 'ppc';` calculates pairwise phase consistency. This entry will be used as `cfg.method` for performing `ft_connectivityanalysis`. 
 
-## Settings for detection of noisy trials
+### Settings for detection of noisy trials
 
-### Noise detection based on LFP raw amplitude thresholding
+**Noise detection based on LFP raw amplitude thresholding**
+
 A trial is rejected if N consecutive LFP sample amplitudes are beyond a specified threshold. Threshold is defined by the mean and standard deviation of LFP amplitude across a whole session as T_amp = mean(LFP) + K.std(LFP)
-### Noise detection based on LFP trial standard deviation thresholding
+
+** Noise detection based on LFP trial standard deviation thresholding **
 A trial is rejected if the LFP amplitude standard deviation for that trial is greater than or equal to K times the LFP standard deviation for the whole session. 
-### Noise detection based on LFP differential amplitude thresholding
+
+** Noise detection based on LFP differential amplitude thresholding **
 A trial is rejected if N consecutive samples of LFP differential amplitude are beyond a specified threshold. Threshold is defined by the mean and standard deviation of LFP differential amplitude across a whole session as T_diff = mean(diff_LFP) + K.std(diff_LFP)
-### Noise detection based on LFP spectral power thresholding
+
+** Noise detection based on LFP spectral power thresholding **
 A trial is rejected if in the LFP time frequency spectrogram,  at least half of the frequency bins have spectral power greater than a threshold for any time bin of that trial. The threshold is defined by the mean and standard deviation of LFP spctral power across different frequency bins for the whole session. i.e., T_pow(f) = mean(LFP_pow(f)) + K.std(LFP_pow(f))
 
 * **`lfp_tfa_cfg.noise.detect`** - whether or not to apply noise rejection. Set to zero to accept all trials. Set to 1 to run the noise trial detection methods. 
@@ -249,7 +255,7 @@ A trial is rejected if in the LFP time frequency spectrogram,  at least half of 
 
 * **`lfp_tfa_cfg.noise.plottrials`** - whether to plot single trial LFP amplitude, differential amplitude and time frequency spectrogram. Set to 0 for not plotting the single trials and 1 otherwise (consumes a lot of time if single trials are plotted). 
 
-## Settings are used for baseline power normalization
+### Settings are used for baseline power normalization
 
 * **`lfp_tfa_cfg.baseline_ref_state`** - ID of the reference state around which baseline should be considered, see  `lfp_tfa_global_define_states`
  
@@ -282,7 +288,7 @@ If only pre-injection or only post-injection block are analysed, baseline power 
  * `lfp_tfa_cfg.baseline_use_choice_trial = 1;` consider only choice trials
  * `lfp_tfa_cfg.baseline_use_choice_trial = [0, 1];` consider both instructed and choice trials
 
-## Settings relevant for analysis
+### Settings relevant for analysis
 
 * **`lfp_tfa_cfg.analyse_states`** - define the time windows arounds the state onsets to analyse for LFP time frequency spectrograms, evoked LFP response and LFP-LFP phase synchronization
 
@@ -338,7 +344,7 @@ Example usage:
  * `lfp_tfa_cfg.compute_avg_across = {'sessions', 'sites'};`  compute both averages across session averages and across 
    site averages
 
-## Settings for statistical test for significance of difference between average across sites
+### Settings for statistical test for significance of difference between average across sites
 
 * **`lfp_tfa_cfg.fd_rate`** - Desired false discovery rate for multiple comparison correction for statistical significance tests. See https://de.mathworks.com/matlabcentral/fileexchange/27418-fdr_bh?focused=5807896&tab=function for details
 

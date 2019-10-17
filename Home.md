@@ -132,21 +132,26 @@ Note: By condition, we mean a combination of choice/instruscted, pre/post-inject
 **`lfp_tfa_cfg.compare.reach_spaces`** - reach space to be included for analysis. This field should be nan or a cell array that contain only values 'R', 'L' or nan.
 
  Examples:
- * `lfp_tfa_cfg.compare.reach_spaces = {'L'};` include only those trials in which acquired target is on left
- * `lfp_tfa_cfg.compare.reach_hands = {'R'};` include only those trials in
-   which acquired target is on right
- * `lfp_tfa_cfg.compare.reach_hands = {'L', 'R'};` analyse the trials in which acquired target is on left and on right 
+ 
+  `lfp_tfa_cfg.compare.reach_spaces = {'L'};` include only those trials in which acquired target is on left
+  
+  `lfp_tfa_cfg.compare.reach_hands = {'R'};` include only those trials in which acquired target is on right
+  
+  `lfp_tfa_cfg.compare.reach_hands = {'L', 'R'};` analyse the trials in which acquired target is on left and on right 
    separately
- * `lfp_tfa_cfg.compare.reach_hands = nan;` ignore space label (trial with
-   any acquired target position is combined)
+ 
+  `lfp_tfa_cfg.compare.reach_hands = nan;` ignore space label (trial with any acquired target position is combined)
 
 **`lfp_tfa_cfg.compare.exclude_handspace`** - hand space combinations to be excluded from analysis. This field should be a cell array with each element containing the hand and space label to be excluded. If no hand-space conditions are to be excluded, leave empty
 
  Examples:
 
  `lfp_tfa_cfg.compare.exclude_handspace = {'LR', 'RL'};` - exclude left hand right space and right hand left space trials
+
  `lfp_tfa_cfg.compare.exclude_handspace = {'LL', 'RR'};` - exclude left hand left space and right hand right space trials
+
  `lfp_tfa_cfg.compare.exclude_handspace = {'RL', 'RR'};` - exclude right hand left space and right hand right space trials
+
  `lfp_tfa_cfg.compare.exclude_handspace = {};` - no hand-space labels excluded from analysis
 
 **`lfp_tfa_cfg.compare.perturbations`** - perturbations to be included in the analysis. This field should be nan, 0, 1 or [0, 1]
@@ -161,53 +166,60 @@ Note: By condition, we mean a combination of choice/instruscted, pre/post-inject
 
  `lfp_tfa_cfg.compare.perturbations = nan;` - combine the trials with any perturbation value 
 
-**`lfp_tfa_cfg.diff_condition`** - differences in conditions to be analysed for LFP time frequency spectrogram and LFP-LFP phase synchronization measures
+**`lfp_tfa_cfg.diff_condition`** - differences in conditions to be analysed for LFP time frequency spectrogram and LFP-LFP phase synchronization measures. Currently differences can be calculated between choices, perturbations, and type/effector pairs. 
 
  This field should be a cell array, with each entry being another cell array. Each entry should specify the condition to 
  be compared and the respective values. For example, `lfp_tfa_cfg.diff_condition(1) = {{'perturbation', {0, 1}}};` would 
- compare post- and pre-injection trials (make a plot of Post - Pre). Two comparisons can be nested. For example, 
+ compute difference between each of the hand-space conditions of post- and pre-injection trials. 
+
+ Two comparisons can be nested. For example, 
  `lfp_tfa_cfg.diff_condition(2) = {{'perturbation', {0, 1}, 'choice', {0, 1}}};` computes the difference between post and 
  pre-injection trials among instructed trials and choice trials separately and then compute a difference between these. 
- i.e., Choice(Post - Pre) - Instructed(Post - Pre). Currently differences can be calculated between choices, 
- perturbations, and type/effector pairs. 
+ i.e., Choice(Post - Pre) - Instructed(Post - Pre). 
 
  Examples: 
   
- `lfp_tfa_cfg.diff_condition(1) = {{'perturbation', {0, 1}}};
-  lfp_tfa_cfg.diff_condition(2) = {{'choice', {0, 1}}};
-  lfp_tfa_cfg.diff_condition(3) = {{'type_eff', {[4 6], [1 0]}}};
-  lfp_tfa_cfg.diff_condition(4) = {{'perturbation', {0, 1}, 'choice', {0, 1}}};`
+     `lfp_tfa_cfg.diff_condition(1) = {{'perturbation', {0, 1}}};
+      lfp_tfa_cfg.diff_condition(2) = {{'choice', {0, 1}}};
+      lfp_tfa_cfg.diff_condition(3) = {{'type_eff', {[4 6], [1 0]}}};
+      lfp_tfa_cfg.diff_condition(4) = {{'perturbation', {0, 1}, 'choice', {0, 1}}};`
 
 **`lfp_tfa_cfg.mintrials_percondition`** - minimum number of trials per condition to be satisfied to consider a site for averaging. If for a site, for any condition, the  number of valid (non-noisy) trials is less than mintrials_percondition, the site is not considered for averaging. Set lfp_tfa_cfg.mintrials_percondition = 1 to consider a site if at least one valid trial is obtained (keep minimum value of 1)
 
  Example usage:
- * `lfp_tfa_cfg.mintrials_percondition = 5;` consider those sites with atleast 5 trials for each condition
+
+ `lfp_tfa_cfg.mintrials_percondition = 5;` consider those sites with atleast 5 trials for each condition
 
 ## Settings for defining trial start and end
 
 **`lfp_tfa_cfg.trialinfo.start_state`** - ID of the reference state which indicates start of a trial. 
  
-Example:
- * `lfp_tfa_cfg.trialinfo.start_state = lfp_tfa_states.FIX_ACQ;` reference for  trial start is the onset of fixation 
+ Example:
+ 
+ `lfp_tfa_cfg.trialinfo.start_state = lfp_tfa_states.FIX_ACQ;` reference for  trial start is the onset of fixation 
  acquisition
 
 **`lfp_tfa_cfg.trialinfo.ref_tstart`** - offset to be considered from the onset of trial start reference state for 
  calculating the trial start time. i.e., trial start time = onset of trial start state + start offset
  
  Examples: 
- * `lfp_tfa_cfg.trialinfo.ref_tstart = -0.5;` trial start time = onset time of lfp_tfa_cfg.trialinfo.start_state - 0.5
- * `lfp_tfa_cfg.trialinfo.ref_tstart = 0.5;` trial start time = onset time of lfp_tfa_cfg.trialinfo.start_state + 0.5
+
+ `lfp_tfa_cfg.trialinfo.ref_tstart = -0.5; % trial start time = onset time of lfp_tfa_cfg.trialinfo.start_state - 0.5`
+
+ `lfp_tfa_cfg.trialinfo.ref_tstart = 0.5; % trial start time = onset time of lfp_tfa_cfg.trialinfo.start_state + 0.5`
 
 **`lfp_tfa_cfg.trialinfo.end_state`** - ID of the reference state which indicates start of a trial
 
  Example:
- * `lfp_tfa_cfg.trialinfo.end_state = lfp_tfa_states.TAR_HOL;` reference state for trial start is the onset of target hold
+
+ `lfp_tfa_cfg.trialinfo.end_state = lfp_tfa_states.TAR_HOL;` reference state for trial start is the onset of target hold
 
 **`lfp_tfa_cfg.trialinfo.ref_tend`** - offset to be considered from the onset of trial end reference state for calculating the trial end time. i.e., trial end time = onset of trial end state + end offset
  
  Example:
- * `lfp_tfa_cfg.trialinfo.ref_tend = 0.5;` trial start time = onset time of lfp_tfa_cfg.trialinfo.end_state + 0.5;
- * `lfp_tfa_cfg.trialinfo.ref_tend = -0.5;` trial start time = onset time of lfp_tfa_cfg.trialinfo.end_state - 0.5
+
+ `lfp_tfa_cfg.trialinfo.ref_tend = 0.5;` trial start time = onset time of lfp_tfa_cfg.trialinfo.end_state + 0.5;
+ `lfp_tfa_cfg.trialinfo.ref_tend = -0.5;` trial start time = onset time of lfp_tfa_cfg.trialinfo.end_state - 0.5
 
 ### Settings for time frequency spectrogram calculations
 
@@ -217,37 +229,42 @@ Following settings are used for `ft_freqanalysis `in FieldTrip toolbox, see [ft_
 This can be 'mtmconvol' or 'wavelet'. This field will be used as `cfg.method` for ft_freqanalysis
 
  Example:
- * `lfp_tfa_cfg.tfr.method = 'wavelet'` implements wavelet time frequency transformation (using Morlet wavelets) based on multiplication in the frequency domain.
- * `lfp_tfa_cfg.tfr.method = 'mtmconvol'` implements multitaper time-frequency transformation based on multiplication in 
+
+ `lfp_tfa_cfg.tfr.method = 'wavelet'` implements wavelet time frequency transformation (using Morlet wavelets) based on multiplication in the frequency domain.
+
+ `lfp_tfa_cfg.tfr.method = 'mtmconvol'` implements multitaper time-frequency transformation based on multiplication in 
  the frequency domain
 
 **`lfp_tfa_cfg.tfr.foi`** - frequencies of interest (in Hz). This will be used as `cfg.foi` for `ft_freqanalysis`
  
  Example
- * lfp_tfa_cfg.tfr.foi = logspace(log10(2), log10(120), 60); 60 log-spaced frequencies from 2Hz to 120 Hz
- * lfp_tfa_cfg.tfr.foi = 2:2:100; Frequencies from 2HZ to 100Hz in a step of 2Hz
 
-**`lfp_tfa_cfg.tfr.timestep`** - number of lfp samples to step for the sliding time window. This field will be used to define the `cfg.toi` for `ft_freqanalysis`. 
+ `lfp_tfa_cfg.tfr.foi = logspace(log10(2), log10(120), 60);` 60 log-spaced frequencies from 2Hz to 120 Hz
+
+ `lfp_tfa_cfg.tfr.foi = 2:2:100;` Frequencies from 2HZ to 100Hz in a step of 2Hz
+
+**`lfp_tfa_cfg.tfr.timestep`** - number of lfp samples to step for the sliding time window. This field will be used to define the `cfg.toi` for `ft_freqanalysis`. For example, if a time window of -0.5s to +0.5s from an event onset has to be analysed and `lfp_tfa_cfg.tfr.timestep = 25`, then `cfg.toi = -0.5:25*ts:0.5`, where ts is the sampling time of LFP signal.
  
  Example:
- * `lfp_tfa_cfg.tfr.timestep  = 25;`  the sliding time window steps by an amount equal to 25 lfp samples. If a time window of -0.5s to +0.5s from an event onset is analysed, then `cfg.toi = -0.5:25*ts:0.5`, where ts is the sampling time of LFP signal. 
 
-**`lfp_tfa_cfg.tfr.width`** - width of the wavelets in number of cycles (For method = 'wavelet', Ignored for other methods)
+ `lfp_tfa_cfg.tfr.timestep  = 25;`  the sliding time window steps by an amount equal to 25 lfp samples. 
+
+**`lfp_tfa_cfg.tfr.width`** - width of the wavelets in number of cycles. **(For method = 'wavelet', Ignored for other methods)**
 
   Making the value smaller will increase the temporal resolution at the expense of frequency resolution and vice versa. 
   Wavelet duration = width / F / pi (F = frequency), i.e., wavelet duration decreases with frequency
   For example, if width = 6, and considered frequency F = 30 Hz, wavelet duration = 6/30/pi = 0.0637 s
 
   Example usage: 
-  * `lfp_tfa_cfg.tfr.width = 6;` wavelet of width 6 cycles 
 
-**`lfp_tfa_cfg.tfr.taper`** - taper (single or multiple) to be used (To be used only when `lfp_tfa_cfg.tfr.method = 
-  'mtmconvol';`, leave empty for others) This field will be used as `cfg.taper` when `cfg.method = 'mtmconvol` for 
-  `ft_freqanalysis`
+  `lfp_tfa_cfg.tfr.width = 6;` wavelet of width 6 cycles 
 
-  Taper can be 'dpss', 'hanning' or many others
-   * 'hanning' - conventional single taper
-   * 'dpss' - multiple tapers based on discrete prolate spheroidal sequences (DPSS), also known as the Slepian sequence
+**`lfp_tfa_cfg.tfr.taper`** - taper (single or multiple) to be used. This field will be used as `cfg.taper` when `cfg.method = 'mtmconvol` for  `ft_freqanalysis`. **(To be used only when `lfp_tfa_cfg.tfr.method = 'mtmconvol';`, leave empty for others)**
+
+    Taper can be 'dpss', 'hanning' or many others
+
+     'hanning' - conventional single taper
+     'dpss' - multiple tapers based on discrete prolate spheroidal sequences (DPSS), also known as the Slepian sequence
 
 ** `lfp_tfa_cfg.tfr.tapsmofrq` - the width of frequency smoothing in Hz (= fw). Note that 4 Hz smoothing means plus-minus 
   4 Hz, i.e. a 8 Hz smoothing box. This field should be a vector of size 1 x numfoi. 

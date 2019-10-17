@@ -12,9 +12,11 @@ This section explains the settings to be configured for running the LFP time fre
 
 **`lfp_tfa_cfg.results_folder`** - absolute path to the folder where the results of analysis should be stored. 
 
-**`lfp_tfa_cfg.version`** - a version to be defined for the analysis. This can be a user defined string to indicate the version of the analysis. The analysis results will be stored in different folders for different versions. Therefore, if same settings has to be applied for two analyses, a different value can be set as `lfp_tfa_cfg.version`. The results will be stored under a sub folder below `lfp_tfa_cfg.results_folder`, which can be found as `lfp_tfa_cfg.results_folder`\`lfp_tfa_cfg.version`. For example, if 
+**`lfp_tfa_cfg.version`** - a version to be defined for the analysis. This can be a user defined string to indicate the version of the analysis. The analysis results will be stored in different folders for different versions. Therefore, if same settings has to be applied for two analyses, a different value can be set as `lfp_tfa_cfg.version`. 
+
+The results of the analyses will be stored under a sub folder `[lfp_tfa_cfg.results_folder/lfp_tfa_cfg.version]`. For example, if 
 `lfp_tfa_cfg.results_folder = 'Y:\Personal\Sarath\Results\LFP_TFA_Results'` and 
-`lfp_tfa_cfg.version = 'Linus_inactivation'` then results will be stored under 'Y:\Personal\Sarath\Results\LFP_TFA_Results\04-Jul-2019\ver_Linus_inactivation'
+`lfp_tfa_cfg.version = 'Linus_inactivation'` then results will be stored under `'Y:\Personal\Sarath\Results\LFP_TFA_Results\04-Jul-2019\ver_Linus_inactivation'`
 
 **`lfp_tfa_cfg.process_LFP`** - whether to calculate the LFP time frequency spectrograms and noise trial detection. If the time frequency spectrograms for the given sessions were already calculated, it can be reused by setting 'lfp_tfa_cfg.proc_lfp_folder' as the folder where the results are stored. In this case, set this variable to false. If this variable is set to false, but the LFP time frequency spectrograms are not available in the specified folder in 'lfp_tfa_cfg.proc_lfp_folder', the time frequency spectrograms will be calculated and stored in  lfp_tfa_cfg.results_folder.  If the time frequency spectrograms should be computed newly, set this variable to true. 
 
@@ -22,7 +24,8 @@ This section explains the settings to be configured for running the LFP time fre
 
     Example: 
 
-        `lfp_tfa_cfg.proc_lfp_folder = 'Y:\Personal\Sarath\Results\LFP_TFA_Results\04-Jul-2019\ver_Linus_inactivation\Processed LFP'`;
+        `lfp_tfa_cfg.proc_lfp_folder = 'Y:\Personal\Sarath\Results\LFP_TFA_Results\04-Jul- 
+        2019\ver_Linus_inactivation\Processed LFP'`;
 
 **`lfp_tfa_cfg.info_filepath`** - absolute path to the sorted neurons excel file, from which information about sessions and individual sites can be obtained (for future use)
 
@@ -50,10 +53,10 @@ should be a 1 x N struct, N = number of sessions to analyse. Each struct element
 **`lfp_tfa_cfg.analyses`** - what kind of analyses should be performed on LFP data
 This field should be a cell array of strings. Currently supported analyses are 'tfs', 'evoked', 'pow', and 'sync'. 
 
-* 'tfs'       - LFP time frequency spectrogram average for given conditions and time windows
-* 'evoked'    - LFP evoked response average for given conditions and time windows
-* 'pow'       - LFP power spectrum average for given conditions and epochs
-* 'sync'      - LFP-LFP phase synchronization measure for given conditions and time windows
+    'tfs'       - LFP time frequency spectrogram average for given conditions and time windows
+    'evoked'    - LFP evoked response average for given conditions and time windows
+    'pow'       - LFP power spectrum average for given conditions and epochs
+    'sync'      - LFP-LFP phase synchronization measure for given conditions and time windows
 
 **`lfp_tfa_cfg.compare.targets`** - targets to be included in the analysis. This field should be a cell array of strings which indicate the target names. The target names should be same as the target field in the LFP data structure. Those targets which are not in the analysed sessions will be ignored
 
@@ -124,7 +127,7 @@ Note: By condition, we mean a combination of choice/instruscted, pre/post-inject
         `lfp_tfa_cfg.compare.reach_hands = {'L', 'R'};` analyse the trials in which reach hand is left and right 
         separately
 
-         `lfp_tfa_cfg.compare.reach_hands = nan;` ignore hand label (trial with any hand label is combined)
+        `lfp_tfa_cfg.compare.reach_hands = nan;` ignore hand label (trial with any hand label is combined)
 
 **`lfp_tfa_cfg.compare.reach_spaces`** - reach space to be included for analysis. This field should be nan or a cell array that contain only values 'R', 'L' or nan.
 
@@ -135,7 +138,7 @@ Note: By condition, we mean a combination of choice/instruscted, pre/post-inject
         `lfp_tfa_cfg.compare.reach_hands = {'R'};` include only those trials in which acquired target is on right
   
         `lfp_tfa_cfg.compare.reach_hands = {'L', 'R'};` analyse the trials in which acquired target is on left and on 
-        right separately
+         right separately
  
         `lfp_tfa_cfg.compare.reach_hands = nan;` ignore space label (trial with any acquired target position is combined)
 
@@ -144,13 +147,13 @@ Note: By condition, we mean a combination of choice/instruscted, pre/post-inject
  Examples:
 
         `lfp_tfa_cfg.compare.exclude_handspace = {'LR', 'RL'};` - exclude left hand right space and right hand left space 
-        trials
+         trials
 
         `lfp_tfa_cfg.compare.exclude_handspace = {'LL', 'RR'};` - exclude left hand left space and right hand right space 
-        trials
+         trials
 
         `lfp_tfa_cfg.compare.exclude_handspace = {'RL', 'RR'};` - exclude right hand left space and right hand right space 
-        trials
+         trials
 
         `lfp_tfa_cfg.compare.exclude_handspace = {};` - no hand-space labels excluded from analysis
 
@@ -197,7 +200,7 @@ Note: By condition, we mean a combination of choice/instruscted, pre/post-inject
  Example:
  
         `lfp_tfa_cfg.trialinfo.start_state = lfp_tfa_states.FIX_ACQ;` reference for  trial start is the onset of fixation 
-        acquisition
+         acquisition
 
 **`lfp_tfa_cfg.trialinfo.ref_tstart`** - offset to be considered from the onset of trial start reference state for 
  calculating the trial start time. i.e., trial start time = onset of trial start state + start offset
@@ -205,17 +208,17 @@ Note: By condition, we mean a combination of choice/instruscted, pre/post-inject
  Examples: 
 
         `lfp_tfa_cfg.trialinfo.ref_tstart = -0.5; % trial start time = onset time of lfp_tfa_cfg.trialinfo.start_state - 
-        0.5`
+         0.5`
 
         `lfp_tfa_cfg.trialinfo.ref_tstart = 0.5; % trial start time = onset time of lfp_tfa_cfg.trialinfo.start_state + 
-        0.5`
+         0.5`
 
 **`lfp_tfa_cfg.trialinfo.end_state`** - ID of the reference state which indicates start of a trial
 
  Example:
 
         `lfp_tfa_cfg.trialinfo.end_state = lfp_tfa_states.TAR_HOL;` reference state for trial start is the onset of target 
-        hold
+         hold
 
 **`lfp_tfa_cfg.trialinfo.ref_tend`** - offset to be considered from the onset of trial end reference state for calculating the trial end time. i.e., trial end time = onset of trial end state + end offset
  
@@ -233,9 +236,11 @@ This can be 'mtmconvol' or 'wavelet'. This field will be used as `cfg.method` fo
 
  Example:
 
-        `lfp_tfa_cfg.tfr.method = 'wavelet'` implements wavelet time frequency transformation (using Morlet wavelets) based on multiplication in the frequency domain.
+        `lfp_tfa_cfg.tfr.method = 'wavelet'` implements wavelet time frequency transformation (using Morlet wavelets) 
+         based on multiplication in the frequency domain.
 
-        `lfp_tfa_cfg.tfr.method = 'mtmconvol'` implements multitaper time-frequency transformation based on multiplication in the frequency domain
+        `lfp_tfa_cfg.tfr.method = 'mtmconvol'` implements multitaper time-frequency transformation based on multiplication 
+         in the frequency domain
 
 **`lfp_tfa_cfg.tfr.foi`** - frequencies of interest (in Hz). This will be used as `cfg.foi` for `ft_freqanalysis`
  
@@ -266,7 +271,8 @@ This can be 'mtmconvol' or 'wavelet'. This field will be used as `cfg.method` fo
 Taper can be 'dpss', 'hanning' or many others
 
         'hanning' - conventional single taper
-        'dpss'    - multiple tapers based on discrete prolate spheroidal sequences (DPSS), also known as the Slepian sequence
+        'dpss'    - multiple tapers based on discrete prolate spheroidal sequences (DPSS), also known as the Slepian 
+                    sequence
 
 **`lfp_tfa_cfg.tfr.tapsmofrq`** - the width of frequency smoothing in Hz (= fw). Note that 4 Hz smoothing means plus-minus 
   4 Hz, i.e. a 8 Hz smoothing box. This field should be a vector of size 1 x numfoi. 
@@ -342,7 +348,8 @@ A trial is rejected if in the LFP time frequency spectrogram,  at least half of 
  
  Examples
  
-       `lfp_tfa_cfg.baseline_ref_state = lfp_tfa_states.CUE_ON;` considers cue onset as the reference state for baseline period
+       `lfp_tfa_cfg.baseline_ref_state = lfp_tfa_states.CUE_ON;` considers cue onset as the reference state for baseline 
+        period
 
        `lfp_tfa_cfg.baseline_ref_state = ''; ` consider the whole trial period for baseline
 
@@ -351,22 +358,22 @@ A trial is rejected if in the LFP time frequency spectrogram,  at least half of 
   Example usage:
   
        `lfp_tfa_cfg.baseline_ref_period = [-0.5 -0.1]` considers the time period -0.5 s to -0.1 s from the onset of 
-  baseline_ref_state (i.e., if lfp_tfa_cfg.baseline_ref_state = lfp_tfa_states.CUE_ON, time period from -0.5 s to -0.1s 
-  from the cue onset is considered as baseline period)
+        baseline_ref_state (i.e., if lfp_tfa_cfg.baseline_ref_state = lfp_tfa_states.CUE_ON, time period from -0.5 s to 
+        -0.1s from the cue onset is considered as baseline period)
 
        `lfp_tfa_cfg.baseline_ref_period = 'trial'` - complete trial period starting from the onset of 
-  lfp_tfa_cfg.trialinfo.start_state + lfp_tfa_cfg.trialinfo.ref_tstart to the onset of lfp_tfa_cfg.trialinfo.end_state + 
-  lfp_tfa_cfg.trialinfo.ref_tend will be used for baseline power calculation
+        lfp_tfa_cfg.trialinfo.start_state + lfp_tfa_cfg.trialinfo.ref_tstart to the onset of 
+        lfp_tfa_cfg.trialinfo.end_state + lfp_tfa_cfg.trialinfo.ref_tend will be used for baseline power calculation
 
 **`lfp_tfa_cfg.baseline_perturbation`** - which perturbation blocks to be considered for baseline power calculation. If only pre-injection or only post-injection block are analysed, baseline power is calculated from the analysed perturbation block. If both pre- and post-injection blocks are analysed, the perturbation block(s) to be used for baseline power calculation should be set in this field. 
 
   Example usage:
   
           `lfp_tfa_cfg.baseline_perturbation = 0;` only perturbation block 0 (pre-injection) is used for baseline power 
-    calculation
+           calculation
     
-          `lfp_tfa_cfg.baseline_perturbation = [0, 2];` combines perturbation blocks 0 (pre-injection) and 2 (post-injection), 
-    but is not recommended since it does not help in comparing the pre- and post-injection effects
+          `lfp_tfa_cfg.baseline_perturbation = [0, 2];` combines perturbation blocks 0 (pre-injection) and 2 (post- 
+          injection), but is not recommended since it does not help in comparing the pre- and post-injection effects
 
           `lfp_tfa_cfg.baseline_perturbation = [2, 3];` combines perturbation blocks 2 and 3 (post-injection)
 
@@ -447,8 +454,8 @@ A trial is rejected if in the LFP time frequency spectrogram,  at least half of 
 
  Example usage: 
  
-       `lfp_tfa_cfg.compute_avg_across = {'sessions', 'sites'};`  compute both averages across session averages and across site 
- averages
+       `lfp_tfa_cfg.compute_avg_across = {'sessions', 'sites'};`  compute both averages across session averages and across 
+       site averages
 
 ### Settings for statistical test for significance of difference between average across sites
 

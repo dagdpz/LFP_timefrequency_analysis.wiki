@@ -266,13 +266,14 @@ This can be 'mtmconvol' or 'wavelet'. This field will be used as `cfg.method` fo
      'hanning' - conventional single taper
      'dpss' - multiple tapers based on discrete prolate spheroidal sequences (DPSS), also known as the Slepian sequence
 
-** `lfp_tfa_cfg.tfr.tapsmofrq` - the width of frequency smoothing in Hz (= fw). Note that 4 Hz smoothing means plus-minus 
+**`lfp_tfa_cfg.tfr.tapsmofrq`** - the width of frequency smoothing in Hz (= fw). Note that 4 Hz smoothing means plus-minus 
   4 Hz, i.e. a 8 Hz smoothing box. This field should be a vector of size 1 x numfoi. 
 
   **(Used only when `lfp_tfa_cfg.tfr.method = 'mtmconvol'`, Leave empty for lfp_tfa_cfg.tfr.method= 'wavelet')**
 
   Example usage: 
-  * `lfp_tfa_cfg.tfr.tapsmofrq  = 0.4 *cfg.foi;` the smoothing will increase with frequency.
+
+  `lfp_tfa_cfg.tfr.tapsmofrq  = 0.4 *cfg.foi;` the smoothing will increase with frequency.
 
 **`lfp_tfa_cfg.tfr.t_ftimwin`** - length of the sliding time-window in seconds (= tw). Should be vector of length 1 x numfoi. Following relation must hold: 
 
@@ -281,40 +282,49 @@ This can be 'mtmconvol' or 'wavelet'. This field will be used as `cfg.method` fo
   **(Used only when `lfp_tfa_cfg.tfr.method = 'mtmconvol'`, Leave empty for lfp_tfa_cfg.tfr.method= 'wavelet')**
 
   Example usage:
-  * `lfp_tfa_cfg.tfr.t_ftimwin  = 5./cfg.foi;`  5 cycles per window window length decreases with frequency
+  
+  `lfp_tfa_cfg.tfr.t_ftimwin  = 5./cfg.foi;`  5 cycles per window window length decreases with frequency
 
 ### Settings for LFP-LFP phase synchronization measure
 
-**`lfp_tfa_cfg.sync.measure`** - measure of LFP-LFP phase synchronization. Can be only 'ppc' currently. `lfp_tfa_cfg.sync.measure = 'ppc';` calculates pairwise phase consistency. This entry will be used as `cfg.method` for performing `ft_connectivityanalysis`. 
+**`lfp_tfa_cfg.sync.measure`** - measure of LFP-LFP phase synchronization. Can be only 'ppc' currently. This entry will be used as `cfg.method` for performing `ft_connectivityanalysis`. 
+
+  Example: 
+
+  `lfp_tfa_cfg.sync.measure = 'ppc';` calculates pairwise phase consistency. 
 
 ### Settings for detection of noisy trials
 
 **Noise detection based on LFP raw amplitude thresholding**
+
 A trial is rejected if N consecutive LFP sample amplitudes are beyond a specified threshold. Threshold is defined by the mean and standard deviation of LFP amplitude across a whole session as T_amp = mean(LFP) + K.std(LFP)
 
 ** Noise detection based on LFP trial standard deviation thresholding **
+
 A trial is rejected if the LFP amplitude standard deviation for that trial is greater than or equal to K times the LFP standard deviation for the whole session. 
 
 ** Noise detection based on LFP differential amplitude thresholding **
+
 A trial is rejected if N consecutive samples of LFP differential amplitude are beyond a specified threshold. Threshold is defined by the mean and standard deviation of LFP differential amplitude across a whole session as T_diff = mean(diff_LFP) + K.std(diff_LFP)
 
 ** Noise detection based on LFP spectral power thresholding **
+
 A trial is rejected if in the LFP time frequency spectrogram,  at least half of the frequency bins have spectral power greater than a threshold for any time bin of that trial. The threshold is defined by the mean and standard deviation of LFP spctral power across different frequency bins for the whole session. i.e., T_pow(f) = mean(LFP_pow(f)) + K.std(LFP_pow(f))
 
 **`lfp_tfa_cfg.noise.detect`** - whether or not to apply noise rejection. Set to zero to accept all trials. Set to 1 to run the noise trial detection methods. 
 
 **`lfp_tfa_cfg.noise.methods`** - methods to be used for noisy trial detection (for future use). Can be 'amp', 'std', 'diff', 'pow'. Currently all methods are applied. 
 
- * 'amp' - Noise detection based on LFP raw amplitude thresholding
- * 'std' - Noise detection based on LFP trial standard deviation thresholding
- * 'diff' - Noise detection based on LFP differential amplitude thresholding
- * 'pow' - Noise detection based on LFP spectral power thresholding
+       'amp' - Noise detection based on LFP raw amplitude thresholding
+       'std' - Noise detection based on LFP trial standard deviation thresholding
+       'diff' - Noise detection based on LFP differential amplitude thresholding
+       'pow' - Noise detection based on LFP spectral power thresholding
 
 **`lfp_tfa_cfg.noise.amp_thr`** - number of standard deviations from LFP amplitude mean to be considered for LFP amplitude thresholding
 
 **`lfp_tfa_cfg.noise.amp_N`** - number of consecutive LFP amplitude samples beyond threshold to be considered for detecting a noisy trial
 
-* **`lfp_tfa_cfg.noise.std_thr`** - number of standard deviations of a trial LFP w.r.t LFP std of all trials to consider a trial to be noisy
+**`lfp_tfa_cfg.noise.std_thr`** - number of standard deviations of a trial LFP w.r.t LFP std of all trials to consider a trial to be noisy
 
 **`lfp_tfa_cfg.noise.diff_thr`** - number of standard deviations from LFP differential amplitude mean to be considered for LFP differential amplitude thresholding
 
@@ -329,35 +339,45 @@ A trial is rejected if in the LFP time frequency spectrogram,  at least half of 
 **`lfp_tfa_cfg.baseline_ref_state`** - ID of the reference state around which baseline should be considered, see  `lfp_tfa_global_define_states`
  
  Examples
- * `lfp_tfa_cfg.baseline_ref_state = lfp_tfa_states.CUE_ON;` considers cue onset as the reference state for baseline 
+ 
+ `lfp_tfa_cfg.baseline_ref_state = lfp_tfa_states.CUE_ON;` considers cue onset as the reference state for baseline 
  period
- * `lfp_tfa_cfg.baseline_ref_state = ''; ` consider the whole trial period for baseline
+
+ `lfp_tfa_cfg.baseline_ref_state = ''; ` consider the whole trial period for baseline
 
 **`lfp_tfa_cfg.baseline_ref_period`** - time period of interest relative to onset of baseline_ref_state for baseline power calculation. If lfp_tfa_cfg.baseline_ref_state = '', lfp_tfa_cfg.baseline_ref_period is set to 'trial' indicating that the complete trial period will be used for baseline power calculation. Otherwise, the user needs to set a time period to be considered relative to onset of baseline_ref_state 
 
   Example usage:
-  * `lfp_tfa_cfg.baseline_ref_period = [-0.5 -0.1]` considers the time period -0.5 s to -0.1 s from the onset of 
+  
+  `lfp_tfa_cfg.baseline_ref_period = [-0.5 -0.1]` considers the time period -0.5 s to -0.1 s from the onset of 
   baseline_ref_state (i.e., if lfp_tfa_cfg.baseline_ref_state = lfp_tfa_states.CUE_ON, time period from -0.5 s to -0.1s 
   from the cue onset is considered as baseline period)
-  * `lfp_tfa_cfg.baseline_ref_period = 'trial'` - complete trial period starting from the onset of 
+
+  `lfp_tfa_cfg.baseline_ref_period = 'trial'` - complete trial period starting from the onset of 
   lfp_tfa_cfg.trialinfo.start_state + lfp_tfa_cfg.trialinfo.ref_tstart to the onset of lfp_tfa_cfg.trialinfo.end_state + 
   lfp_tfa_cfg.trialinfo.ref_tend will be used for baseline power calculation
 
 **`lfp_tfa_cfg.baseline_perturbation`** - which perturbation blocks to be considered for baseline power calculation. If only pre-injection or only post-injection block are analysed, baseline power is calculated from the analysed perturbation block. If both pre- and post-injection blocks are analysed, the perturbation block(s) to be used for baseline power calculation should be set in this field. 
 
   Example usage:
-  * lfp_tfa_cfg.baseline_perturbation = 0; only perturbation block 0 (pre-injection) is used for baseline power 
+  
+    `lfp_tfa_cfg.baseline_perturbation = 0;` only perturbation block 0 (pre-injection) is used for baseline power 
     calculation
-  * lfp_tfa_cfg.baseline_perturbation = [0, 2]; combines perturbation blocks 0 (pre-injection) and 2 (post-injection), but 
-    is not recommended since it does not help in comparing the pre- and post-injection effects
-  * lfp_tfa_cfg.baseline_perturbation = [2, 3]; combines perturbation blocks 2 and 3 (post-injection)
+    
+    `lfp_tfa_cfg.baseline_perturbation = [0, 2];` combines perturbation blocks 0 (pre-injection) and 2 (post-injection), 
+    but is not recommended since it does not help in comparing the pre- and post-injection effects
+
+    `lfp_tfa_cfg.baseline_perturbation = [2, 3];` combines perturbation blocks 2 and 3 (post-injection)
 
 **`lfp_tfa_cfg.baseline_use_choice_trial`** - whether to consider choice (1) or instructed trials (0) in baseline power  calculation. If only instructed or only choice trials are analysed, the analysed choice will be used for baseline power. If both instructed and choice trials are analysed, which choice(s) of trials to be used for baseline power should be specified in this field. 
 
-  Example usage: 
-  * `lfp_tfa_cfg.baseline_use_choice_trial = 0;` consider only instructed trials
-  * `lfp_tfa_cfg.baseline_use_choice_trial = 1;` consider only choice trials
-  * `lfp_tfa_cfg.baseline_use_choice_trial = [0, 1];` consider both instructed and choice trials
+  Example usage:
+ 
+  `lfp_tfa_cfg.baseline_use_choice_trial = 0;` consider only instructed trials
+
+  `lfp_tfa_cfg.baseline_use_choice_trial = 1;` consider only choice trials
+  
+  `lfp_tfa_cfg.baseline_use_choice_trial = [0, 1];` consider both instructed and choice trials
 
 ### Settings relevant for analysis
 
@@ -365,6 +385,7 @@ A trial is rejected if in the LFP time frequency spectrogram,  at least half of 
 
   This field must be a Nx4 cell array, N = number of windows to analyse. Each row corresponds to one state and contain 
   following elements
+
   * ID of state around whose onset the window is referenced, see lfp_tfa_global_states, Example:  lfp_tfa_states.CUE_ON
   * Name of the reference state (window) - string (used for labeling purposes in plots) eg: 'Cue'
   * Start time offset - offset in seconds from reference state onset for the start of time window. i.e., start time = 
@@ -373,12 +394,14 @@ A trial is rejected if in the LFP time frequency spectrogram,  at least half of 
     time + end time offset
 
   Example usage: 
-  * `lfp_tfa_cfg.analyse_states = {lfp_tfa_states.CUE_ON,    'Cue',      -0.5,   0.9;...`
-                             `lfp_tfa_states.REA_INI,    'Reach',    -0.3,   0.5};`
+
+  `lfp_tfa_cfg.analyse_states = {lfp_tfa_states.CUE_ON,    'Cue',      -0.5,   0.9; ...
+                                 lfp_tfa_states.REA_INI,    'Reach',    -0.3,   0.5};`
 
 **`lfp_tfa_cfg.analyse_epochs`** - define the epochs to analyse for LFP power spectrum. Must be a Nx4 cell array, N = number of epochs to analyse
 
   Each row corresponds to one epoch and contain following elements: 
+
   * Identifier of state whose onset to which the epoch is referred, see `lfp_tfa_global_states`, Example:  
     `lfp_tfa_states.CUE_ON`
   * Name of the epoch - string (used for labeling purposes in plots) eg: 'FHol'
@@ -388,7 +411,8 @@ A trial is rejected if in the LFP time frequency spectrogram,  at least half of 
     Epoch end time = Ref. state onset time + end time offset
 
   Example usage: 
-  * `lfp_tfa_cfg.analyse_epochs = {lfp_tfa_states.CUE_ON,     'FHol',    -0.3 ,    0  ;
+  
+    `lfp_tfa_cfg.analyse_epochs = {lfp_tfa_states.CUE_ON,     'FHol',    -0.3 ,    0  ;
                                   lfp_tfa_states.CUE_ON,     'Cue' ,    0.05 ,    0.2 ; 
                                   lfp_tfa_states.DEL_PER,    'EDel',    0.3 ,     0.6 ; 
                                   lfp_tfa_states.TAR_ACQ,    'Del',     -0.3 ,    0  ; 
@@ -396,40 +420,54 @@ A trial is rejected if in the LFP time frequency spectrogram,  at least half of 
                                   lfp_tfa_states.REA_END,    'PeriR',   -0.2 ,    0.2 ;
                                   lfp_tfa_states.SUCCESS,    'THol',    -0.3 ,    0    };`
 
-47. `lfp_tfa_cfg.baseline_method` - method to be used for baseline normalization. This field can take values 'zscore', 'relchange', 'subtraction', or 'division'
+**`lfp_tfa_cfg.baseline_method`** - method to be used for baseline normalization. This field can take values 'zscore', 'relchange', 'subtraction', or 'division'
 
- * 'zscore' computes Z-score for each time freq bin
-    Z(t,f) = (P(t, f) - mu_P(f)) / (sigma_P(f))
- * 'relchange' - relative power change w.r.t. the baseline power
-    P_norm(t,f) = (P(t, f) - mu_P(f)) / (mu_P(f))
- * 'subtraction' - absolute increase in power w.r.t. the baseline
-    P_norm(t,f) = (P(t, f) - mu_P(f))
- * 'division' - relative increase in power w.r.t. the baseline
-    P_norm(t,f) = (P(t, f)) / (mu_P(f))
+        'zscore' - computes Z-score for each time freq bin
+            
+        Z(t,f) = (P(t, f) - mu_P(f)) / (sigma_P(f))
+
+        'relchange' - relative power change w.r.t. the baseline power
+        
+        P_norm(t,f) = (P(t, f) - mu_P(f)) / (mu_P(f))
+
+        'subtraction' - absolute increase in power w.r.t. the baseline
+    
+        P_norm(t,f) = (P(t, f) - mu_P(f))
+        
+        'division' - relative increase in power w.r.t. the baseline
+    
+        P_norm(t,f) = (P(t, f)) / (mu_P(f))
 
 **`lfp_tfa_cfg.compute_avg_across`** - how to average data across multiple sessions/sites. This field can take values 'sessions' and/or 'sites'. 
 
- * 'sessions' - average the session averages (a session average is the average of site averages within a session)
- * 'sites' - average across sites, regardless of which session they come from. 
+        'sessions' - average the session averages (a session average is the average of site averages within a session)
+
+        'sites' - average across sites, regardless of which session they come from. 
 
  Example usage: 
- * `lfp_tfa_cfg.compute_avg_across = {'sessions', 'sites'};`  compute both averages across session averages and across 
-   site averages
+ 
+ `lfp_tfa_cfg.compute_avg_across = {'sessions', 'sites'};`  compute both averages across session averages and across site 
+ averages
 
 ### Settings for statistical test for significance of difference between average across sites
 
 **`lfp_tfa_cfg.fd_rate`** - Desired false discovery rate for multiple comparison correction for statistical significance tests. See https://de.mathworks.com/matlabcentral/fileexchange/27418-fdr_bh?focused=5807896&tab=function for details
 
-  Example usage: `lfp_tfa_cfg.fd_rate = 0.005` - set false discovery rate to 0.5%
+  Example usage: 
 
-**`lfp_tfa_cfg.fdr_method`** - FDR procedure to be used
-  This can be 'pdep' or 'dep'
-  * 'pdep' - executes the original Bejnamini & Hochberg
+  `lfp_tfa_cfg.fd_rate = 0.005` - set false discovery rate to 0.5%
+
+**`lfp_tfa_cfg.fdr_method`** - FDR procedure to be used. This can be 'pdep' or 'dep'
+  
+        'pdep' - executes the original Bejnamini & Hochberg
              FDR procedure is used, which is guaranteed to be accurate if
              the individual tests are independent or positively dependent
-  * 'dep'  - the FDR procedure
+        'dep'  - the FDR procedure
              described in Benjamini & Yekutieli (2001) that is guaranteed
              to be accurate for any test dependency structure
-  Example usage: `lfp_tfa_cfg.fdr_method = 'pdep'`
+
+  Example usage: 
+
+  `lfp_tfa_cfg.fdr_method = 'pdep'`
 
 **`lfp_tfa_cfg.plot_significant`** - Flag to indicate whether only the significantly different time bins should be plotted. Set to true (1) to plot only the significant difference bins (non-significant bins will be shown as white), set to false (0) to plot all difference bins.  

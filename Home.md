@@ -129,8 +129,7 @@ Note: By condition, we mean a combination of choice/instruscted, pre/post-inject
 
   `lfp_tfa_cfg.compare.reach_hands = nan;` ignore hand label (trial with any hand label is combined)
 
-**`lfp_tfa_cfg.compare.reach_spaces`** - reach space to be included for analysis
- This field should be nan or a cell array that contain only values 'R', 'L'
+**`lfp_tfa_cfg.compare.reach_spaces`** - reach space to be included for analysis. This field should be nan or a cell array that contain only values 'R', 'L' or nan.
 
  Examples:
  * `lfp_tfa_cfg.compare.reach_spaces = {'L'};` include only those trials in which acquired target is on left
@@ -141,24 +140,26 @@ Note: By condition, we mean a combination of choice/instruscted, pre/post-inject
  * `lfp_tfa_cfg.compare.reach_hands = nan;` ignore space label (trial with
    any acquired target position is combined)
 
-**`lfp_tfa_cfg.compare.exclude_handspace`** - hand space combinations to be excluded from analysis
- This field should be a cell array with each element containing the hand and space label to be excluded
- If no hand-space conditions are to be excluded, leave empty
-
- Example usage:
- * lfp_tfa_cfg.compare.exclude_handspace = {'LR', 'RL'}; exclude left hand right space and right hand left space trials
- * lfp_tfa_cfg.compare.exclude_handspace = {'LL', 'RR'}; exclude left hand left space and right hand right space trials
- * lfp_tfa_cfg.compare.exclude_handspace = {'RL', 'RR'}; exclude right hand left space and right hand right space trials
- * lfp_tfa_cfg.compare.exclude_handspace = {}; no hand-space labels excluded from analysis
-
-**`lfp_tfa_cfg.compare.perturbations`** - perturbations to be included in the analysis
- This field should be nan, 0, 1 or [0, 1]
+**`lfp_tfa_cfg.compare.exclude_handspace`** - hand space combinations to be excluded from analysis. This field should be a cell array with each element containing the hand and space label to be excluded. If no hand-space conditions are to be excluded, leave empty
 
  Examples:
- * lfp_tfa_cfg.compare.perturbations = 0; analyse only pre-injection trials
- * lfp_tfa_cfg.compare.perturbations = 1; analyse only post-injection trials
- * lfp_tfa_cfg.compare.perturbations = [0, 1]; consider the pre-injection and post-injection trials separately
- * lfp_tfa_cfg.compare.perturbations = nan; combine the trials with any perturbation value 
+
+ `lfp_tfa_cfg.compare.exclude_handspace = {'LR', 'RL'};` - exclude left hand right space and right hand left space trials
+ `lfp_tfa_cfg.compare.exclude_handspace = {'LL', 'RR'};` - exclude left hand left space and right hand right space trials
+ `lfp_tfa_cfg.compare.exclude_handspace = {'RL', 'RR'};` - exclude right hand left space and right hand right space trials
+ `lfp_tfa_cfg.compare.exclude_handspace = {};` - no hand-space labels excluded from analysis
+
+**`lfp_tfa_cfg.compare.perturbations`** - perturbations to be included in the analysis. This field should be nan, 0, 1 or [0, 1]
+
+ Examples:
+
+ `lfp_tfa_cfg.compare.perturbations = 0;` - analyse only pre-injection trials
+
+ `lfp_tfa_cfg.compare.perturbations = 1;` - analyse only post-injection trials
+
+ `lfp_tfa_cfg.compare.perturbations = [0, 1];` - consider the pre-injection and post-injection trials separately
+
+ `lfp_tfa_cfg.compare.perturbations = nan;` - combine the trials with any perturbation value 
 
 **`lfp_tfa_cfg.diff_condition`** - differences in conditions to be analysed for LFP time frequency spectrogram and LFP-LFP phase synchronization measures
 
@@ -167,8 +168,15 @@ Note: By condition, we mean a combination of choice/instruscted, pre/post-inject
  compare post- and pre-injection trials (make a plot of Post - Pre). Two comparisons can be nested. For example, 
  `lfp_tfa_cfg.diff_condition(2) = {{'perturbation', {0, 1}, 'choice', {0, 1}}};` computes the difference between post and 
  pre-injection trials among instructed trials and choice trials separately and then compute a difference between these. 
- i.e., Choice(Post - Pre) - Instructed(Post - Pre). Currently differences can be calculated between choices and 
- perturbations. 
+ i.e., Choice(Post - Pre) - Instructed(Post - Pre). Currently differences can be calculated between choices, 
+ perturbations, and type/effector pairs. 
+
+ Examples: 
+  
+ `lfp_tfa_cfg.diff_condition(1) = {{'perturbation', {0, 1}}};
+  lfp_tfa_cfg.diff_condition(2) = {{'choice', {0, 1}}};
+  lfp_tfa_cfg.diff_condition(3) = {{'type_eff', {[4 6], [1 0]}}};
+  lfp_tfa_cfg.diff_condition(4) = {{'perturbation', {0, 1}, 'choice', {0, 1}}};`
 
 **`lfp_tfa_cfg.mintrials_percondition`** - minimum number of trials per condition to be satisfied to consider a site for averaging. If for a site, for any condition, the  number of valid (non-noisy) trials is less than mintrials_percondition, the site is not considered for averaging. Set lfp_tfa_cfg.mintrials_percondition = 1 to consider a site if at least one valid trial is obtained (keep minimum value of 1)
 

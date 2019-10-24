@@ -35,9 +35,8 @@
 	OUTPUTS:
 		results_fldr   - folder where the LFP-LFP sync average across
 		multiple sessions would be stored
-		Fields: 
-			sessions_avg   - structure containing LFP-LFP sync average across
-			multiple sessions
+		sessions_avg   - structure containing LFP-LFP sync average across
+		multiple sessions
 	
 	REQUIRES:	lfp_tfa_plot_hs_tuned_sync, lfp_tfa_compute_diff_condition_tfsync
 	

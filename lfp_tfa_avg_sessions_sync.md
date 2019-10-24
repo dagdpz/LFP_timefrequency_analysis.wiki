@@ -3,10 +3,8 @@
 	average across multiple sitepairs recorded simultaneously in a session)
 	
 	USAGE:
-		[results_fldr, sessions_avg] = lfp_tfa_avg_sessions_sync(sessions_info,
-		lfp_tfa_cfg)
-	        [results_fldr, sessions_avg] = lfp_tfa_avg_sessions_sync(sessions_info,
-		lfp_tfa_cfg, results_folder)
+		[results_fldr, sessions_avg] = lfp_tfa_avg_sessions_sync(sessions_info,	lfp_tfa_cfg)
+	        [results_fldr, sessions_avg] = lfp_tfa_avg_sessions_sync(sessions_info,	lfp_tfa_cfg, results_folder)
 	
 	INPUTS:
 		sessions_info   - 1xM struct containing information about the sessions

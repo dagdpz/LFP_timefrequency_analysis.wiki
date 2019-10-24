@@ -6,7 +6,8 @@
     
     INPUTS:
         site_lfp         - struct containing trial-wise LFP power
-              		 spectrograms, see lfp_tfa_process_lfp, lfp_tfa_compute_site_tfr
+              		 spectrograms, see lfp_tfa_process_lfp, 
+                         lfp_tfa_compute_site_tfr
 	cfg_noise        - configuration for noise rejection, see
 		         lfp_tfa_cfg.noise in settings/lfp_tfa_settings_example
             methods      : methods to be used for noise rejection ('raw',

@@ -1,0 +1,1 @@
+Script which defines the global states

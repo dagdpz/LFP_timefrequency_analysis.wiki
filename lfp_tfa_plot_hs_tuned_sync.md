@@ -5,8 +5,7 @@
 	lfp_tfa_plot_hs_tuned_sync( avg_tfr, lfp_tfa_cfg, plottitle, results_file )
 	lfp_tfa_plot_hs_tuned_sync( avg_tfr, lfp_tfa_cfg, plottitle, results_file, 'cmap', 'bluewhitered' )
 	lfp_tfa_plot_hs_tuned_sync( avg_tfr, lfp_tfa_cfg, plottitle, results_file, 'cmap', 'bluewhitered', 'imscale', [-0.3 0.3] )
-	lfp_tfa_plot_hs_tuned_sync( avg_tfr, lfp_tfa_cfg, plottitle, results_file, 'bluewhitered', [-0.3 0.3], 
-        'significant', true )
+	lfp_tfa_plot_hs_tuned_sync( avg_tfr, lfp_tfa_cfg, plottitle, results_file, 'cmap', 'bluewhitered', 'imscale', [-0.3 0.3], 'significant', true )
 	
 	
 	INPUTS:

@@ -25,7 +25,7 @@
 			fdr_method: method to be used for statistical significance test
 	
 	OUTPUTS:
-			diff_sync       - struct containing the LFP-LFP sync spectrum
+		1. diff_sync       - struct containing the LFP-LFP sync spectrum
 		difference average between different conditions
 	
 	REQUIRES: fdr_bh

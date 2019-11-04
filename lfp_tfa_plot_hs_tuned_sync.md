@@ -3,8 +3,8 @@
 	
 	USAGE:
 	lfp_tfa_plot_hs_tuned_sync( avg_tfr, lfp_tfa_cfg, plottitle, results_file )
-	lfp_tfa_plot_hs_tuned_sync( avg_tfr, lfp_tfa_cfg, plottitle, results_file, 'bluewhitered' )
-	lfp_tfa_plot_hs_tuned_sync( avg_tfr, lfp_tfa_cfg, plottitle, results_file, 'bluewhitered', [-0.3 0.3] )
+	lfp_tfa_plot_hs_tuned_sync( avg_tfr, lfp_tfa_cfg, plottitle, results_file, 'cmap', 'bluewhitered' )
+	lfp_tfa_plot_hs_tuned_sync( avg_tfr, lfp_tfa_cfg, plottitle, results_file, 'cmap', 'bluewhitered', 'imscale', [-0.3 0.3] )
 	lfp_tfa_plot_hs_tuned_sync( avg_tfr, lfp_tfa_cfg, plottitle, results_file, 'bluewhitered', [-0.3 0.3], 
         'significant', true )
 	
@@ -20,11 +20,12 @@
 			3. compare.reach_spaces         - space labels to compare
 		plottitle       - title for the plot
 		results_file    - path to filename to store the resulting image
-		varargin        - colormap to be used (default = 'jet', can be any 
-				standard colormap additionally supported is 'bluewhitered')
-				- image scale to be used (1x2 double)
-				- flag indicating whether to plot only time-freq bins
-				with significant difference between conditions
+		varargin        - comma separated name-value pairs indicating the following
+                    'cmap'         - colormap to be used (default = 'jet', can be any 
+		                   standard colormap additionally supported is 'bluewhitered')
+		    'imscale'      - image scale to be used (1x2 double)
+		    'significant'  - flag indicating whether to plot only time-freq bins
+				   with significant difference between conditions
 	
 	REQUIRES:	bluewhitered, export_fig
 	

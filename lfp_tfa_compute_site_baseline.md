@@ -3,7 +3,7 @@
      for different perturbation and choice conditions
 
      USAGE:
-	session_proc_lfp_out = lfp_tfa_compute_baseline_power( session_lfp_in, cfg_tfs )
+        site_lfp = lfp_tfa_compute_baseline_power( site_lfp, session_info, lfp_tfa_cfg)
 
      INPUTS:
         site_lfp        - struct containing LFP time frequency spectrogram 

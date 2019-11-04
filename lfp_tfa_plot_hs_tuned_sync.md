@@ -21,10 +21,10 @@
 		plottitle       - title for the plot
 		results_file    - path to filename to store the resulting image
 		varargin        - colormap to be used (default = 'jet', can be any 
-						standard colormap additionally supported is 'bluewhitered')
-						- image scale to be used (1x2 double)
-						- flag indicating whether to plot only time-freq bins
-						with significant difference between conditions
+				standard colormap additionally supported is 'bluewhitered')
+				- image scale to be used (1x2 double)
+				- flag indicating whether to plot only time-freq bins
+				with significant difference between conditions
 	
 	REQUIRES:	bluewhitered, export_fig
 	

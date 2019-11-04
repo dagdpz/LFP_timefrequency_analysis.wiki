@@ -34,12 +34,12 @@
 			6. ref_hemisphere           - reference hemisphere for 
 			contra- and ipsi- labelling, see
 			settings/lfp_tfa_settings_example
-                        7. plot_significant         - flag indicating whether
-                        to plot only significantly different time-freq bins
+                    7. plot_significant         - flag indicating whether
+                    to plot only significantly different time-freq bins
 	OUTPUTS:
-		result_matfile  - absolute path to the file where the LFP-LFP sync
+		1. result_matfile  - absolute path to the file where the LFP-LFP sync
 		average across multiple sessions would be stored
-		sitepairs_avg   - structure containing LFP-LFP sync average across
+		2. sitepairs_avg   - structure containing LFP-LFP sync average across
 		multiple sitepair averages
 	
 	REQUIRES:	lfp_tfa_plot_hs_tuned_sync, lfp_tfa_compute_diff_condition_tfsync

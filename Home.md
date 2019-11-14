@@ -12,25 +12,43 @@ This section explains the settings to be configured for running the LFP time fre
 
 **`lfp_tfa_cfg.results_folder`** - absolute path to the folder where the results of analysis should be stored. 
 
+Example:
+        lfp_tfa_cfg.results_folder = 'Y:\Personal\Sarath\Results\LFP_TFA_Results';
+
 **`lfp_tfa_cfg.version`** - a version to be defined for the analysis. This can be a user defined string to indicate the version of the analysis. The analysis results will be stored in different folders for different versions. Therefore, if same settings has to be applied for two analyses, a different value can be set as `lfp_tfa_cfg.version`. 
+
+Example: 
+        lfp_tfa_cfg.version = 'Linus_inactivation';
 
 The results of the analyses will be stored under a sub folder `[lfp_tfa_cfg.results_folder/lfp_tfa_cfg.version]`. For example, if 
 `lfp_tfa_cfg.results_folder = 'Y:\Personal\Sarath\Results\LFP_TFA_Results'` and 
-`lfp_tfa_cfg.version = 'Linus_inactivation'` then results will be stored under `'Y:\Personal\Sarath\Results\LFP_TFA_Results\04-Jul-2019\ver_Linus_inactivation'`
+`lfp_tfa_cfg.version = 'Linus_inactivation'` then results will be stored under `'Y:\Personal\Sarath\Results\LFP_TFA_Results\Linus_inactivation'`
 
 **`lfp_tfa_cfg.process_LFP`** - whether to calculate the LFP time frequency spectrograms and noise trial detection. If the time frequency spectrograms for the given sessions were already calculated, it can be reused by setting 'lfp_tfa_cfg.proc_lfp_folder' as the folder where the results are stored. In this case, set this variable to false. If this variable is set to false, but the LFP time frequency spectrograms are not available in the specified folder in 'lfp_tfa_cfg.proc_lfp_folder', the time frequency spectrograms will be calculated and stored in  lfp_tfa_cfg.results_folder.  If the time frequency spectrograms should be computed newly, set this variable to true. 
 
-**`lfp_tfa_cfg.proc_lfp_folder`** - folder where the results of LFP time frequency spectrograms are stored
+Examples:
+        lfp_tfa_cfg.process_LFP = false; %do not compute time frequency histograms, noise detection and baseline power calculation
+        lfp_tfa_cfg.process_LFP = true; %compute time frequency histograms, noise detection and baseline power calculation
 
-    Example: 
+**`lfp_tfa_cfg.proc_lfp_folder`** - folder where the results of LFP time frequency spectrograms are stored. This need to be filled in if `lfp_tfa_cfg.process_LFP = false`. 
 
-        `lfp_tfa_cfg.proc_lfp_folder = 'Y:\Personal\Sarath\Results\LFP_TFA_Results\04-Jul- 
-        2019\ver_Linus_inactivation\Processed LFP'`;
+Example: 
+        lfp_tfa_cfg.proc_lfp_folder = [];
+        if ~lfp_tfa_cfg.process_LFP
+            lfp_tfa_cfg.proc_lfp_folder = ...
+                'Y:\Personal\Sarath\Results\LFP_TFA_Results\Linus_inactivation\Processed LFP';
+        end
 
-**`lfp_tfa_cfg.info_filepath`** - absolute path to the sorted neurons excel file, from which information about sessions and individual sites can be obtained (for future use)
+**`lfp_tfa_cfg.info_filepath`** - absolute path to the sorted neurons excel file, from which information about sessions and individual sites can be obtained (for future use, ignore now)
+
+Example: 
+        lfp_tfa_cfg.info_filepath = 'Y:\Projects\PPC_pulv_body_signals\ephys\MIP_inactivation_20190314\Mag_sorted_neurons.xls';
 
 **`lfp_tfa_cfg.use_datasets`** - dataset to be used for analysis, see entry **Set** in the sorted neurons excel file
- only those sessions belonging to **Set** = `lfp_tfa_cfg.use_datasets` will be used for analysis
+ only those sessions belonging to **Set** = `lfp_tfa_cfg.use_datasets` will be used for analysis (for future use, ignore now)
+
+Example:
+        lfp_tfa_cfg.use_datasets = [31];
 
 **`lfp_tfa_cfg.session_info`** - info about sessions to be analysed
 should be a 1 x N struct, N = number of sessions to analyse. Each struct element the struct should contain the following fields:
@@ -40,15 +58,10 @@ should be a 1 x N struct, N = number of sessions to analyse. Each struct element
 * Input_file:     Absolute path to the file containing LFP data for the session
 * Preinj_blocks:  Blocks to be considered for pre-injection, typically 0
 * Postinj_blocks: Blocks to be considered for post-injection, can be integer, array of integers, 'all' or 'allbutone'
- 
-           'all' - all post-injection blocks will be combined
-
-           'allbutfirst' - all blocks from the second post-injection block will be combined
-
-           integer - only one block (whose block number is specified by the given integer) is considered for post- 
-           injection
-
-           integer array - all blocks from integer array are considered as post-injection
+ * 'all' - all post-injection blocks will be combined
+ * 'allbutfirst' - all blocks from the second post-injection block will be combined
+ * integer - only one block (whose block number is specified by the given integer) is considered for post-injection
+ * integer array - all blocks from integer array are considered as post-injection
 
 **`lfp_tfa_cfg.analyses`** - what kind of analyses should be performed on LFP data
 This field should be a cell array of strings. Currently supported analyses are 'tfs', 'evoked', 'pow', and 'sync'. 
@@ -62,14 +75,14 @@ This field should be a cell array of strings. Currently supported analyses are '
 
 Example:
   
-        `lfp_tfa_cfg.compare.targets = {'MIPa_R', 'MIPa_L', 'dPul_R', 'dPul_L'}; `
+        lfp_tfa_cfg.compare.targets = {'MIPa_R', 'MIPa_L', 'dPul_R', 'dPul_L'}; 
 
 **`lfp_tfa_cfg.compare.target_pairs`** - target pairs to be included for LFP-LFP sychronization. 
 This field is only required if `lfp_tfa_cfg.analyses` contains 'sync'. This field should be a 1xN cell array of 1x2 cell array of strings which indicate the target pairs between which the LFP-LFP phase synchronization should be calculated
 
 Example:
     
-        `lfp_tfa_cfg.compare.target_pairs = {{'MIP_R', 'MIP_R'}, {'MIP_R', 'MIP_L'}, {'MIP_L', 'MIP_L'}}; `
+        lfp_tfa_cfg.compare.target_pairs = {{'MIP_R', 'MIP_R'}, {'MIP_R', 'MIP_L'}, {'MIP_L', 'MIP_L'}}; 
 
 **`lfp_tfa_cfg.ref_hemisphere`** - reference hemisphere for hand-space labelling. This field can take values 'R' (for right hemisphere) or 'L' (for left hemisphere). `lfp_tfa_cfg.ref_hemisphere` is used for labeling contra- and ipsi- hand and space. Set `lfp_tfa_cfg.ref_hemisphere` to lesioned hemisphere for ipsilesional and contralesional labeling. Set `lfp_tfa_cfg.ref_hemisphere` to recorded hemisphere for ipsi lateral and contra lateral labeling
 
@@ -86,11 +99,11 @@ Note: By condition, we mean a combination of choice/instruscted, pre/post-inject
  
   Example: 
    
-       `lfp_tfa_cfg.compare.types = [4];` - only analyse trials with type = 4
+       lfp_tfa_cfg.compare.types = [4]; % only analyse trials with type = 4
   
-       `lfp_tfa_cfg.compare.types = [4, 2];` - analyse trials with type = 4 and type = 2 separately
+       lfp_tfa_cfg.compare.types = [4, 2]; % analyse trials with type = 4 and type = 2 separately
  
-       `lfp_tfa_cfg.compare.types = nan;` - Ignore trial type (trials with any type value are combined)
+       lfp_tfa_cfg.compare.types = inf; % Ignore trial type (trials with any type value are combined)
 
 **`lfp_tfa_cfg.compare.effectors`** - effectors to be included in the analysis
  This field should be a vector of integers specifying the effectors to be included in analysis. 
@@ -98,36 +111,35 @@ Note: By condition, we mean a combination of choice/instruscted, pre/post-inject
  
  Example: 
  
-        `lfp_tfa_cfg.compare.types = [4];` - analyse only trials with effector = 4
+        lfp_tfa_cfg.compare.types = [4]; % analyse only trials with effector = 4
  
-        `lfp_tfa_cfg.compare.types = [4, 6];` - analyse trials with effector = 4 and effector = 6 separately
+        lfp_tfa_cfg.compare.types = [4, 6]; % analyse trials with effector = 4 and effector = 6 separately
   
-        `lfp_tfa_cfg.compare.types = nan;` - Ignore effector (trials with any effector value are combined)
+        lfp_tfa_cfg.compare.types = inf; % Ignore effector (trials with any effector value are combined)
 
 **`lfp_tfa_cfg.compare.choice_trials`** - which type of choice trials are to be included in the analysis
- 
- Examples:
 
-        `lfp_tfa_cfg.compare.choice_trials = 0;`  analyse only instructed trials
+Examples:
 
-        `lfp_tfa_cfg.compare.choice_trials = 1;`  analyse only choice trials
+        lfp_tfa_cfg.compare.choice_trials = 0;  % analyse only instructed trials
 
-        `lfp_tfa_cfg.compare.choice_trials = [0, 1];` - analyse choice and instructed trials separately
+        lfp_tfa_cfg.compare.choice_trials = 1;  %analyse only choice trials
 
-        `lfp_tfa_cfg.compare.choice_trials = nan;` - ignore choice (both choice and instructed trials are combined)
+        lfp_tfa_cfg.compare.choice_trials = [0, 1]; %analyse choice and instructed trials separately
+
+        lfp_tfa_cfg.compare.choice_trials = inf; %ignore choice (both choice and instructed trials are combined)
 
 **`lfp_tfa_cfg.compare.reach_hands`** - reach hands to be included for analysis. This field can contain only values 'R', 'L' or nan. 
 
- Examples: 
+Examples: 
 
-        `lfp_tfa_cfg.compare.reach_hands = {'L'};` include only those trials in which reach hand is left
+        lfp_tfa_cfg.compare.reach_hands = {'L'}; %include only those trials in which reach hand is left
   
-        `lfp_tfa_cfg.compare.reach_hands = {'R'};` include only those trials in which reach hand is right
+        lfp_tfa_cfg.compare.reach_hands = {'R'}; %include only those trials in which reach hand is right
 
-        `lfp_tfa_cfg.compare.reach_hands = {'L', 'R'};` analyse the trials in which reach hand is left and right 
-        separately
+        lfp_tfa_cfg.compare.reach_hands = {'L', 'R'}; %analyse the trials in which reach hand is left and right separately
 
-        `lfp_tfa_cfg.compare.reach_hands = nan;` ignore hand label (trial with any hand label is combined)
+        lfp_tfa_cfg.compare.reach_hands = inf; %ignore hand label (trial with any hand label is combined)
 
 **`lfp_tfa_cfg.compare.reach_spaces`** - reach space to be included for analysis. This field should be nan or a cell array that contain only values 'R', 'L' or nan.
 

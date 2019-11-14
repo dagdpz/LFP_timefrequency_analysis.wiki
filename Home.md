@@ -267,18 +267,29 @@ Examples (use any one):
 
  Examples (use any one): 
       
-      % Compute difference of TFS between pre- and post-injection
+      % Single parameter comparison
+      % Compute difference of TFS between all pre- and all post-injection trials
       lfp_tfa_cfg.diff_condition(1) = {{'perturbation', {0, 1}}};
       
-      % Compute difference of TFS between choice and instructed trials
+      % Single parameter comparison
+      % Compute difference of TFS between all choice and all instructed trials
       lfp_tfa_cfg.diff_condition(1) = {{'choice', {0, 1}}};
 
-      % Compute difference of TFS between two kinds of type-effector
+      % Single parameter comparison
+      % Compute difference of TFS between all trials of two kinds of type-effector
       lfp_tfa_cfg.diff_condition(1) = {{'type_eff', {[4 6], [1 0]}}};
 
-      % Compute difference of TFS between pre- and post-injection, choice and instructed trials, and nested difference of Instructed(Post - Pre) - Choice(Post - Pre)
+      % Multiple comparisons
+      % Compute difference of TFS between pre- and post-injection, choice and instructed trials, and two kinds of type-effector
       lfp_tfa_cfg.diff_condition(1) = {{'perturbation', {0, 1}}};
-      lfp_tfa_cfg.diff_condition(2) = {{'choice', {0, 1}}};      
+      lfp_tfa_cfg.diff_condition(2) = {{'choice', {0, 1}}};     
+      lfp_tfa_cfg.diff_condition(3) = {{'type_eff', {[4 6], [1 0]}}};
+
+      % Muliple and nested comparison
+      % Compute difference of TFS between pre- and post-injection, choice and instructed trials
+      lfp_tfa_cfg.diff_condition(1) = {{'perturbation', {0, 1}}};
+      lfp_tfa_cfg.diff_condition(2) = {{'choice', {0, 1}}};
+      % nested difference of Instructed(Post - Pre) - Choice(Post - Pre) 
       lfp_tfa_cfg.diff_condition(3) = {{'perturbation', {0, 1}, 'choice', {0, 1}}};
 
 **`lfp_tfa_cfg.mintrials_percondition`** - minimum number of trials per condition to be satisfied to consider a site for averaging. If for a site, for any condition, the  number of valid (non-noisy) trials is less than mintrials_percondition, the site is not considered for averaging. Set lfp_tfa_cfg.mintrials_percondition = 1 to consider a site if at least one valid trial is obtained (keep minimum value of 1)
@@ -406,19 +417,19 @@ Taper can be 'dpss', 'hanning' or many others
 
 **Noise detection based on LFP raw amplitude thresholding**
 
-A trial is rejected if N consecutive LFP sample amplitudes are beyond a specified threshold. Threshold is defined by the mean and standard deviation of LFP amplitude across a whole session as T_amp = mean(LFP) + K.std(LFP)
+A trial is rejected if N consecutive LFP sample amplitudes are beyond a specified threshold. Threshold is defined as and K standard deviations from mean LFP amplitude across a whole session, i.e., T_amp = mean(LFP) + K.std(LFP), where N and K are specified in the settings as lfp_tfa_cfg.noise.amp_N and lfp_tfa_cfg.noise.amp_thr respectively. 
 
 **Noise detection based on LFP trial standard deviation thresholding**
 
-A trial is rejected if the LFP amplitude standard deviation for that trial is greater than or equal to K times the LFP standard deviation for the whole session. 
+A trial is rejected if the LFP amplitude standard deviation for that trial is greater than or equal to K times the LFP standard deviation for the whole session, where K is specified in the settings as lfp_tfa_cfg.noise.std_thr. 
 
 **Noise detection based on LFP differential amplitude thresholding**
 
-A trial is rejected if N consecutive samples of LFP differential amplitude are beyond a specified threshold. Threshold is defined by the mean and standard deviation of LFP differential amplitude across a whole session as T_diff = mean(diff_LFP) + K.std(diff_LFP)
+A trial is rejected if N consecutive samples of LFP differential amplitude are beyond a specified threshold. Threshold is defined by the mean and standard deviation of LFP differential amplitude across a whole session as T_diff = mean(diff_LFP) + K.std(diff_LFP), where N and K are specified in settings as lfp_tfa_cfg.noise.diff_N and lfp_tfa_cfg.noise.diff_thr respectively. 
 
 **Noise detection based on LFP spectral power thresholding**
 
-A trial is rejected if in the LFP time frequency spectrogram,  at least half of the frequency bins have spectral power greater than a threshold for any time bin of that trial. The threshold is defined by the mean and standard deviation of LFP spctral power across different frequency bins for the whole session. i.e., T_pow(f) = mean(LFP_pow(f)) + K.std(LFP_pow(f))
+A trial is rejected if in the LFP time frequency spectrogram,  at least half of the frequency bins have spectral power greater than a threshold for any time bin of that trial. The threshold is defined by the mean and standard deviation of LFP spctral power across different frequency bins for the whole session. i.e., T_pow(f) = mean(LFP_pow(f)) + K.std(LFP_pow(f)), where K is specified in the settings as lfp_tfa_cfg.noise.pow_thr. 
 
 **`lfp_tfa_cfg.noise.detect`** - whether or not to apply noise rejection. Set to zero to accept all completed trials. Set to 1 to run the noise trial detection methods. 
 

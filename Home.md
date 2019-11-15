@@ -117,6 +117,34 @@ Example:
 
        lfp_tfa_cfg.analyses = {'tfs', 'evoked', 'pow', 'sync', 'syncsp'};
 
+**`lfp_tfa_cfg.compare.targets`** - targets to be included in the analysis. This field should be a cell array of strings which indicate the target names. The target names should be same as the target field in the LFP data structure. Those targets which are not in the analysed sessions will be ignored
+
+Example:
+  
+        lfp_tfa_cfg.compare.targets = {'MIP_R', 'MIP_L'}; 
+
+**`lfp_tfa_cfg.compare.target_pairs`** - target pairs to be included for LFP-LFP sychronization. 
+This field is only required if `lfp_tfa_cfg.analyses` contains 'sync' or 'syncsp'. This field should be a 1xN cell array of 1x2 cell array of strings which indicate the target pairs between which the LFP-LFP phase synchronization should be calculated
+
+Example:
+    
+        if any(strcmp(lfp_tfa_cfg.analyses, 'sync') | strcmp(lfp_tfa_cfg.analyses, 'syncsp'))
+            lfp_tfa_cfg.compare.target_pairs = {{'MIP_R', 'MIP_R'}, {'MIP_R', 'MIP_L'}, ...
+                {'MIP_L', 'MIP_L'}}; 
+        end
+
+**`lfp_tfa_cfg.ref_hemisphere`** - reference hemisphere for hand-space labelling. This field can take values 'R' (for right hemisphere) or 'L' (for left hemisphere). `lfp_tfa_cfg.ref_hemisphere` is used for labeling contra- and ipsi- hand and space. Set `lfp_tfa_cfg.ref_hemisphere` to lesioned hemisphere for ipsilesional and contralesional labeling. Set `lfp_tfa_cfg.ref_hemisphere` to recorded hemisphere for ipsi lateral and contra lateral labeling. For example, if right hemisphere is lesioned and `lfp_tfa_cfg.ref_hemisphere = 'R'`, right hand and right space are ipsi-lesional and left hand and left space are contra-lesional. 
+
+Example:
+
+        lfp_tfa_cfg.ref_hemisphere = 'R'; 
+
+**`lfp_tfa_cfg.random_seed`** - random seed for random number generator for reproducibility (for future use, ignore now)
+
+Example:
+
+        lfp_tfa_cfg.random_seed = rng; %random number generator used to set random seed
+
 **`lfp_tfa_cfg.analyse_states`** - define the time windows arounds the state onsets to analyse for LFP time frequency spectrograms, evoked LFP response and LFP-LFP phase synchronization
 
   This field must be a Nx4 cell array, N = number of windows to analyse. Each row corresponds to one state and contain 
@@ -156,33 +184,14 @@ Example:
                                       lfp_tfa_states.REA_END,    'PeriR',   -0.2 ,    0.2 ;
                                       lfp_tfa_states.SUCCESS,    'THol',    -0.3 ,    0    };
 
-**`lfp_tfa_cfg.compare.targets`** - targets to be included in the analysis. This field should be a cell array of strings which indicate the target names. The target names should be same as the target field in the LFP data structure. Those targets which are not in the analysed sessions will be ignored
+**`lfp_tfa_cfg.error_measure `** - the error measure to be plotted for evoked LFP response. This can be 'stddev', 'stderr' or 'bootci'
+* 'stddev' - plots one standard deviation around the mean
+* 'stderr' - plots one standard error around the mean
+* 'bootci' - plots 95% confidence interval around the mean by bootstrapping, see bootci function
 
-Example:
-  
-        lfp_tfa_cfg.compare.targets = {'MIP_R', 'MIP_L'}; 
+Example: 
 
-**`lfp_tfa_cfg.compare.target_pairs`** - target pairs to be included for LFP-LFP sychronization. 
-This field is only required if `lfp_tfa_cfg.analyses` contains 'sync' or 'syncsp'. This field should be a 1xN cell array of 1x2 cell array of strings which indicate the target pairs between which the LFP-LFP phase synchronization should be calculated
-
-Example:
-    
-        if any(strcmp(lfp_tfa_cfg.analyses, 'sync') | strcmp(lfp_tfa_cfg.analyses, 'syncsp'))
-            lfp_tfa_cfg.compare.target_pairs = {{'MIP_R', 'MIP_R'}, {'MIP_R', 'MIP_L'}, ...
-                {'MIP_L', 'MIP_L'}}; 
-        end
-
-**`lfp_tfa_cfg.ref_hemisphere`** - reference hemisphere for hand-space labelling. This field can take values 'R' (for right hemisphere) or 'L' (for left hemisphere). `lfp_tfa_cfg.ref_hemisphere` is used for labeling contra- and ipsi- hand and space. Set `lfp_tfa_cfg.ref_hemisphere` to lesioned hemisphere for ipsilesional and contralesional labeling. Set `lfp_tfa_cfg.ref_hemisphere` to recorded hemisphere for ipsi lateral and contra lateral labeling. For example, if right hemisphere is lesioned and `lfp_tfa_cfg.ref_hemisphere = 'R'`, right hand and right space are ipsi-lesional and left hand and left space are contra-lesional. 
-
-Example:
-
-        lfp_tfa_cfg.ref_hemisphere = 'R'; 
-
-**`lfp_tfa_cfg.random_seed`** - random seed for random number generator for reproducibility (for future use, ignore now)
-
-Example:
-
-        lfp_tfa_cfg.random_seed = rng; %random number generator used to set random seed
+        lfp_tfa_cfg.error_measure = 'bootci';
 
 ### Settings for trial conditions
 

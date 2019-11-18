@@ -57,7 +57,7 @@ Example:
         lfp_tfa_cfg.analyse_lfp_folder = [];
         if ~lfp_tfa_cfg.compute_site_average
             lfp_tfa_cfg.analyse_lfp_folder = ...
-                'Y:\Personal\Sarath\Results\LFP_TFA_Results\Linus_inactivation_8sessions\LFP Analysis';
+                'Y:\Personal\Sarath\Results\LFP_TFA_Results\Linus_inactivation\LFP Analysis';
         end
 
 **`lfp_tfa_cfg.info_filepath`** - absolute path to the sorted neurons excel file, from which information about sessions and individual sites can be obtained (for future use, ignore now)

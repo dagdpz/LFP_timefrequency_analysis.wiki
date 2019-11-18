@@ -204,7 +204,7 @@ Example:
 **`lfp_tfa_cfg.error_measure `** - the error measure to be plotted for evoked LFP response. This can be 'stddev', 'stderr' or 'bootci'
 * 'stddev' - plots one standard deviation around the mean
 * 'stderr' - plots one standard error around the mean
-* 'bootci' - plots 95% confidence interval around the mean by bootstrapping, see bootci function
+* 'bootci' - plots 95% confidence interval around the mean by bootstrapping, see bootci function in MATLAB
 
 Example: 
 

@@ -2,7 +2,7 @@ Welcome to the LFP_timefrequency_analysis wiki!
 
 # LFP time frequency analysis 
 
-This document walks through the procedure for running the time frequency analysis pipeline for LFP. Two steps are required for running the LFP time frequency analysis - 
+This document walks through the procedure for running the time frequency analysis pipeline for LFP. Two steps are required for running the LFP time frequency analysis:
 
 1. Create a settings file as a matlab script (.m file) as described below. 
 2. Run the lfp_tfa_mainscript.m by setting the variable settings_filepath as the absolute path to the created settings file. 

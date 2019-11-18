@@ -43,6 +43,23 @@ Example:
                 'Y:\Personal\Sarath\Results\LFP_TFA_Results\Linus_inactivation\Processed LFP';
         end
 
+**`lfp_tfa_cfg.compute_site_average`** - flag indicating whether to calculate the site-wise averages. If the site-wise averages for the given sessions were already calculated, it can be reused by setting 'lfp_tfa_cfg.analyse_lfp_folder' as the folder where the results are stored. In this case, set this variable to false. If this variable is set to false, but the LFP site-wise averages are not available in the specified folder, the site-wise averages will be calculated and stored in  lfp_tfa_cfg.results_folder. If the site-wise averages should be computed, set this variable to true. **Please note that this variable should be set to false only when one wants to recompute the averages for same analysis settings, while, for example, excluding a session from previous analysis.** If the analysis settings changes, set to true to recalculate the site averages. 
+
+Examples (use any one):
+
+        lfp_tfa_cfg.compute_site_average = false; %reuse computed site averages of tfr, evoked, spectra, and sync
+        lfp_tfa_cfg.compute_site_average = true; %compute time site averages of tfr, evoked, spectra, and sync
+
+**`lfp_tfa_cfg.analyse_lfp_folder`** - folder where the computed site averages for tfr, evoked, spectra, and sync are stored. **Please note that this should be a folder containing the analysed site averages created previously by the same pipeline, when lfp_tfa_cfg.compute_site_average was set to true.** If the site averages were not computed previously, set lfp_tfa_cfg.compute_site_average to true and leave this folder empty. 
+
+Example:
+
+        lfp_tfa_cfg.analyse_lfp_folder = [];
+        if ~lfp_tfa_cfg.compute_site_average
+            lfp_tfa_cfg.analyse_lfp_folder = ...
+                'Y:\Personal\Sarath\Results\LFP_TFA_Results\Linus_inactivation_8sessions\LFP Analysis';
+        end
+
 **`lfp_tfa_cfg.info_filepath`** - absolute path to the sorted neurons excel file, from which information about sessions and individual sites can be obtained (for future use, ignore now)
 
 Example: 

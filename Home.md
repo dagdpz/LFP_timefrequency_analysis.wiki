@@ -2,9 +2,12 @@ Welcome to the LFP_timefrequency_analysis wiki!
 
 # LFP time frequency analysis 
 
-This document walks through the time frequency analysis pipeline for LFP. It focuses on the settings, process flow and organization of data structures
+This document walks through the procedure for running the time frequency analysis pipeline for LFP. Two steps are required for running the LFP time frequency analysis - 
 
-## Settings
+1. Create a settings file as a matlab script (.m file) as described below. 
+2. Run the lfp_tfa_mainscript.m by setting the variable settings_filepath as the absolute path to the created settings file. 
+
+## Creating a settings file
 
 This section explains the settings to be configured for running the LFP time frequency analysis. All settings which can be configured are saved inside a structure called `lfp_tfa_cfg` which is set by the function `lfp_tfa_define_settings`. 
 

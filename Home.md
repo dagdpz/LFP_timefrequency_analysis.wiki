@@ -1,6 +1,7 @@
 Welcome to the LFP_timefrequency_analysis wiki!
 
 # LFP time frequency analysis 
+***
 
 This document walks through the procedure for running the time frequency analysis pipeline for LFP. Two steps are required for running the LFP time frequency analysis:
 
@@ -13,11 +14,15 @@ This section explains the settings to be configured for running the LFP time fre
 
 ### Settings for data folders
 
+***
+
 **`lfp_tfa_cfg.results_folder`** - absolute path to the folder where the results of analysis should be stored. 
 
 Example:
         
         lfp_tfa_cfg.results_folder = 'Y:\Personal\Sarath\Results\LFP_TFA_Results';
+
+***
 
 **`lfp_tfa_cfg.version`** - a version to be defined for the analysis. This can be a user defined string to indicate the version of the analysis. The analysis results will be stored in different folders for different versions. Therefore, if same settings has to be applied for two analyses, a different value can be set as `lfp_tfa_cfg.version`. 
 
@@ -29,12 +34,16 @@ The results of the analyses will be stored under a sub folder `[lfp_tfa_cfg.resu
 `lfp_tfa_cfg.results_folder = 'Y:\Personal\Sarath\Results\LFP_TFA_Results'` and 
 `lfp_tfa_cfg.version = 'Linus_inactivation'` then results will be stored under `'Y:\Personal\Sarath\Results\LFP_TFA_Results\Linus_inactivation'`
 
+***
+
 **`lfp_tfa_cfg.process_LFP`** - whether to calculate the LFP time frequency spectrograms and noise trial detection. If the time frequency spectrograms for the given sessions were already calculated, it can be reused by setting 'lfp_tfa_cfg.proc_lfp_folder' as the folder where the results are stored. In this case, set this variable to false. If this variable is set to false, but the LFP time frequency spectrograms are not available in the specified folder in 'lfp_tfa_cfg.proc_lfp_folder', the time frequency spectrograms will be calculated and stored in  lfp_tfa_cfg.results_folder.  If the time frequency spectrograms should be computed newly, set this variable to true. 
 
 Examples (use any one):
         
         lfp_tfa_cfg.process_LFP = false; %do not compute time frequency histograms, noise detection and baseline power calculation
         lfp_tfa_cfg.process_LFP = true; %compute time frequency histograms, noise detection and baseline power calculation
+
+***
 
 **`lfp_tfa_cfg.proc_lfp_folder`** - folder where the results of LFP time frequency spectrograms are stored. This need to be filled in if `lfp_tfa_cfg.process_LFP = false`. 
 
@@ -46,12 +55,16 @@ Example:
                 'Y:\Personal\Sarath\Results\LFP_TFA_Results\Linus_inactivation\Processed LFP';
         end
 
+***
+
 **`lfp_tfa_cfg.compute_site_average`** - flag indicating whether to calculate the site-wise averages. If the site-wise averages for the given sessions were already calculated, it can be reused by setting 'lfp_tfa_cfg.analyse_lfp_folder' as the folder where the results are stored. In this case, set this variable to false. If this variable is set to false, but the LFP site-wise averages are not available in the specified folder, the site-wise averages will be calculated and stored in  lfp_tfa_cfg.results_folder. If the site-wise averages should be computed, set this variable to true. **Please note that this variable should be set to false only when one wants to recompute the averages for same analysis settings, while, for example, excluding a session from previous analysis.** If the analysis settings changes, set to true to recalculate the site averages. 
 
 Examples (use any one):
 
         lfp_tfa_cfg.compute_site_average = false; %reuse computed site averages of tfr, evoked, spectra, and sync
         lfp_tfa_cfg.compute_site_average = true; %compute time site averages of tfr, evoked, spectra, and sync
+
+***
 
 **`lfp_tfa_cfg.analyse_lfp_folder`** - folder where the computed site averages for tfr, evoked, spectra, and sync are stored. **Please note that this should be a folder containing the analysed site averages created previously by the same pipeline, when lfp_tfa_cfg.compute_site_average was set to true.** If the site averages were not computed previously, set lfp_tfa_cfg.compute_site_average to true and leave this folder empty. 
 
@@ -63,11 +76,15 @@ Example:
                 'Y:\Personal\Sarath\Results\LFP_TFA_Results\Linus_inactivation\LFP Analysis';
         end
 
+***
+
 **`lfp_tfa_cfg.info_filepath`** - absolute path to the sorted neurons excel file, from which information about sessions and individual sites can be obtained (for future use, ignore now)
 
 Example: 
         
         lfp_tfa_cfg.info_filepath = 'Y:\Projects\PPC_pulv_body_signals\ephys\MIP_inactivation_20190314\Mag_sorted_neurons.xls';
+
+***
 
 **`lfp_tfa_cfg.use_datasets`** - dataset to be used for analysis, see entry **Set** in the sorted neurons excel file
  only those sessions belonging to **Set** = `lfp_tfa_cfg.use_datasets` will be used for analysis (for future use, ignore now)
@@ -75,6 +92,8 @@ Example:
 Example:
         
         lfp_tfa_cfg.use_datasets = [31];
+
+***
 
 **`lfp_tfa_cfg.session_info`** - info about sessions to be analysed
 should be a 1 x N struct, N = number of sessions to analyse. Each struct element the struct should contain the following fields:
@@ -120,9 +139,11 @@ Example:
         %            'Preinj_blocks',  0, ...
         %            'Postinj_blocks', 'allbutfirst');
 
-
+***
 
 ### Settings relevant for analysis
+
+***
 
 **`lfp_tfa_cfg.analyses`** - what kind of analyses should be performed on LFP data
 This field should be a cell array of strings. Currently supported analyses are 'tfs', 'evoked', 'pow', 'sync', and 'syncsp'. 
@@ -137,11 +158,15 @@ Example:
 
        lfp_tfa_cfg.analyses = {'tfs', 'evoked', 'pow', 'sync', 'syncsp'};
 
+***
+
 **`lfp_tfa_cfg.compare.targets`** - targets to be included in the analysis. This field should be a cell array of strings which indicate the target names. The target names should be same as the target field in the LFP data structure. Those targets which are not in the analysed sessions will be ignored
 
 Example:
   
         lfp_tfa_cfg.compare.targets = {'MIP_R', 'MIP_L'}; 
+
+***
 
 **`lfp_tfa_cfg.compare.target_pairs`** - target pairs to be included for LFP-LFP sychronization. 
 This field is only required if `lfp_tfa_cfg.analyses` contains 'sync' or 'syncsp'. This field should be a 1xN cell array of 1x2 cell array of strings which indicate the target pairs between which the LFP-LFP phase synchronization should be calculated
@@ -153,11 +178,15 @@ Example:
                 {'MIP_L', 'MIP_L'}}; 
         end
 
+***
+
 **`lfp_tfa_cfg.ref_hemisphere`** - reference hemisphere for hand-space labelling. This field can take values 'R' (for right hemisphere) or 'L' (for left hemisphere). `lfp_tfa_cfg.ref_hemisphere` is used for labeling contra- and ipsi- hand and space. Set `lfp_tfa_cfg.ref_hemisphere` to lesioned hemisphere for ipsilesional and contralesional labeling. Set `lfp_tfa_cfg.ref_hemisphere` to recorded hemisphere for ipsi lateral and contra lateral labeling. For example, if right hemisphere is lesioned and `lfp_tfa_cfg.ref_hemisphere = 'R'`, right hand and right space are ipsi-lesional and left hand and left space are contra-lesional. 
 
 Example:
 
         lfp_tfa_cfg.ref_hemisphere = 'R'; 
+
+***
 
 **`lfp_tfa_cfg.random_seed`** - random seed for random number generator for reproducibility (for future use, ignore now)
 
@@ -165,11 +194,14 @@ Example:
 
         lfp_tfa_cfg.random_seed = rng; %random number generator used to set random seed
 
+***
+
 **`lfp_tfa_cfg.analyse_states`** - define the time windows arounds the state onsets to analyse for LFP time frequency spectrograms, evoked LFP response and LFP-LFP phase synchronization
 
-  This field must be a Nx4 cell array, N = number of windows to analyse. Each row corresponds to one state and contain 
+  This field must be a Nx5 cell array, N = number of windows to analyse. Each row corresponds to one state and contain 
   following elements
 
+  * type of windows to be analysed: always set to 'single' indicating that for each trial, a single window is considered with respect to one event onset
   * ID of state around whose onset the window is referenced, see lfp_tfa_global_states, Example:  lfp_tfa_states.CUE_ON
   * Name of the reference state (window) - string (used for labeling purposes in plots) eg: 'Cue'
   * Start time offset - offset in seconds from reference state onset for the start of time window. i.e., start time = 
@@ -179,8 +211,10 @@ Example:
 
   Example usage: 
 
-        lfp_tfa_cfg.analyse_states = {lfp_tfa_states.CUE_ON,    'Cue',      -0.5,   0.9; ...
-                                      lfp_tfa_states.REA_INI,   'Reach',    -0.3,   0.5};
+        lfp_tfa_cfg.analyse_states = {'single', lfp_tfa_states.CUE_ON,    'Cue',      -0.5,   0.9; ...
+                                      'single', lfp_tfa_states.REA_INI,   'Reach',    -0.3,   0.5};
+
+***
 
 **`lfp_tfa_cfg.analyse_epochs`** - define the epochs to analyse for LFP power spectrum. Must be a Nx4 cell array, N = number of epochs to analyse
 
@@ -204,6 +238,8 @@ Example:
                                       lfp_tfa_states.REA_END,    'PeriR',   -0.2 ,    0.2 ;
                                       lfp_tfa_states.SUCCESS,    'THol',    -0.3 ,    0    };
 
+***
+
 **`lfp_tfa_cfg.error_measure `** - the error measure to be plotted for evoked LFP response. This can be 'stddev', 'stderr' or 'bootci'
 * 'stddev' - plots one standard deviation around the mean
 * 'stderr' - plots one standard error around the mean
@@ -213,9 +249,13 @@ Example:
 
         lfp_tfa_cfg.error_measure = 'bootci';
 
+***
+
 ### Settings for trial conditions
 
 Note: By condition, we mean a combination of choice/instruscted, pre/post-injection, type and effector, and hand-space
+
+***
 
 **`lfp_tfa_cfg.compare.types`** - trial types to be included in the analysis
  This field should be a vector of integers specifying the types to be analysed. 
@@ -227,6 +267,8 @@ Examples (use any one):
        lfp_tfa_cfg.compare.types = [4, 2]; % analyse trials with type = 4 and type = 2 separately
        lfp_tfa_cfg.compare.types = inf; % Ignore trial type (trials with any type value are combined)
 
+***
+
 **`lfp_tfa_cfg.compare.effectors`** - effectors to be included in the analysis
  This field should be a vector of integers specifying the effectors to be included in analysis. 
  Entries should be same as one of the type specified in the 'effector' field in the input LFP data
@@ -237,6 +279,8 @@ Examples (use any one):
         lfp_tfa_cfg.compare.effectors = [4, 6]; % analyse trials with effector = 4 and effector = 6 separately  
         lfp_tfa_cfg.compare.effectors = inf; % Ignore effector (trials with any effector value are combined)
 
+***
+
 **`lfp_tfa_cfg.compare.choice_trials`** - which type of choice trials are to be included in the analysis
 
 Examples (use any one):
@@ -245,7 +289,7 @@ Examples (use any one):
         lfp_tfa_cfg.compare.choice_trials = 1;  %analyse only choice trials
         lfp_tfa_cfg.compare.choice_trials = [0, 1]; %analyse choice and instructed trials separately
         lfp_tfa_cfg.compare.choice_trials = inf; %ignore choice (both choice and instructed trials are combined)
-
+***
 **`lfp_tfa_cfg.compare.reach_hands`** - reach hands to be included for analysis. This field can contain only values 'R', 'L' or inf. 
 
 Examples (use any one): 

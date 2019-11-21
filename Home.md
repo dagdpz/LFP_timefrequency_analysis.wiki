@@ -240,6 +240,16 @@ Example:
 
 ***
 
+**`lfp_tfa_cfg.epoch_colors`** - The color scheme to be used for plotting the power spectra and ppc spectra curve for each epoch. This should be a Kx3 array, where K is the number of epochs to be analysed i.e. K=length(lfp_tfa_cfg.analyse_epochs). The three columns represent R, G, and B values normalized to 1. A standard or user-defined colormap with K colors can also be used to generate the required colors. 
+
+Examples:
+
+    lfp_tfa_cfg.epoch_colors = flip(othercolor('Cat_12', ...
+        length(lfp_tfa_cfg.analyse_epochs)));
+    lfp_tfa_cfg.epoch_colors = jet(length(lfp_tfa_cfg.analyse_epochs));
+
+***
+
 **`lfp_tfa_cfg.error_measure `** - the error measure to be plotted for evoked LFP response. This can be 'stddev', 'stderr' or 'bootci'
 * 'stddev' - plots one standard deviation around the mean
 * 'stderr' - plots one standard error around the mean

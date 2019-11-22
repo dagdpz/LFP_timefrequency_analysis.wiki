@@ -706,3 +706,12 @@ Example:
 
         lfp_tfa_cfg.plot_significant = 1;  
 ***
+
+**`lfp_tfa_cfg.save_fig_format`** - Format(s) to save the resulting figures. This should be a cell array containing one or multiple formats in which figure should be saved. The valid formats are 'pdf', 'eps', 'svg', 'png', 'tif', 'jpg' and 'bmp' (if no format is given, figures will be saved in 'png' format). 
+
+Examples:
+
+        lfp_tfa_cfg.save_fig_format = {'png'}; % save figure as png only
+        lfp_tfa_cfg.save_fig_format = {'png', 'pdf'}; % save figure as png and pdf
+
+***

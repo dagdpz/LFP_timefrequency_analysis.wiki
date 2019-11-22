@@ -450,3 +450,86 @@ This variable is a struct containing the following fields:
     * noisytrials: number of noisy trials for each hand-space condition
 * difference: (1xnDiffConditions) struct containing the average spectrogram difference between the specified conditions in lfp_tfa_cfg.diff_condition. This struct has same structure as that of condition (see above)
 
+## Condition_based_Syncspectrum
+
+This folder contains the results of LFP-LFP phase synchronization averaged across multiple trials for single sitepair and averaged across multiple sitepairs of a single session. This folder contains one sub-folder for each of the sitepair analysed. All these sub-folders are identical and contain resulting figures of averaging across multiple trials from a sitepair and also a mat file storing the corresponding results. The mat file is called 'LFP-LFP_syncspctrm_<site1-site2>.mat' and contains a variable 'sitepair_syncspctrm'. 
+
+### sitepair_syncspctrm
+
+This variable is a struct containing the following fields:
+
+* sites: 1x2 cell array containing the IDs of the sites in the sitepair
+* session: name of session in which the data were recorded
+* targets: the target areas for the sites in the given sitepair
+* use_for_avg: flag indicating whether to use this sitepair while averaging across sitepairs. A sitepair is not used for averaging if for all the conditions, there does not exist a certain minimum number of non-noisy trials for both sites. 
+* condition: 1xnC struct (nC = number of conditions analysed, a condition being a combination of type-effector, choice, and perturbation) containing following fields: 
+    * label: a string label indicating the condition being analysed (a condition being a combination of type-effector, choice, and perturbation)
+    * cfg_condition: struct which stores the type, effector, choice and perturbation values for the given condition
+    * hs_tuned_syncsp: nEp x nHS struct (nEp = number of epochs analysed, nHS = number of hand space conditions) containing LFP-LFP sync spectra average for a given condition for each epoch and hand-space condition. Each element of this struct is a 1x1 struct which contains the following fields:
+        * hs_label: cell containing hand-space label
+        * epoch_name: a string indicating name of the epoch being analysed
+        * ppc: struct containing the average LFP-LFP ppc spectrogram for given condition, time period around given state, and given hand-space label. This has the following fields:
+            * ppcspctrm: (ntrialsxnfreq) array with mean ppc spectra (1xnfreq) for each of the trial being analysed
+            * freq: (1xnfreq) center of frequency bins
+            * mean: (1xnfreq) average ppc spectra across trials
+            * error: (1xnfreq) ppc spectra error across trials
+        * trials: indices of trials for the given condition
+    * ntrials: number of completed trials for each hand-space condition
+    * noisytrials: number of noisy trials for each hand-space condition
+
+# Processed LFP
+
+This folder contains the LFP raw data, power spectrograms and trials info arranged trial-wise for each site as well as the cross power spectrograms for each sitepair arranged trial-wise (cross power spectrograms are available only when LFP-LFP sync is being computed. i.e., lfp_tfa_cfg.analyses contains either 'sync' or 'syncspctrm'). This folder contains sub-folders, one for each session which contains the data for all the sites recorded within that session. Each of these subfolder are identical and contain one mat file for each site, named as 'site_lfp_pow_<site_ID>.mat'. This mat file consists of a variable named 'site_lfp' which has the following fields: 
+
+* session: name of session
+* site_ID: unique Id for the site
+* target: the target area for this site
+* recorded_hemisphere: the hemisphere being recorded by this site
+* ref_hemisphere: reference hemisphere for ipsi- and contra- labeling
+* xpos: electrode x position
+* ypos: electrode y position
+* zpos: electrode depth
+* ntrials: total number of trials
+* noisytrials: number of trials detected as noisy
+* trials: (1xntrials) struct containing the trial-wise conditions, raw LFP data, and LFP power spectrograms. 
+    * type: integer representing trial type
+    * effector: integer representing trial effector
+    * run: integer representing #run
+    * block: integer representing #block
+    * choice: whether trial is choice or instructed
+    * lfp_data: (1xnsamples) vector containing raw LFP data
+    * time: (1xnsamples) LFP timestamps
+    * fsample: sampling freq (Hz)
+    * tsample: sampling time (s)
+    * reach_hand: hand used for reaching target
+    * reach_space: space on which target appeared
+    * hndspc_lbl: hand space label
+    * perturbation: integer representing control/inactivation
+    * noisy: whether trial is noisy or not
+    * states: (1xnSt) struct (nSt = number of states) with info about the state onsets
+        * id: ID of the state
+        * onset_t: state onset time
+        * onset_s: state onset sample
+    * trial_period: start and end timestamp of the trial
+    * tfs: struct containing LFP power spectrogram for the trial
+        * label: same as site_ID
+        * freq: (1xnfreq) center of freq bins
+        * time: (1xnumtoi) center of time bins
+        * powspctrm: (1xnfreqxnumtoi) LFP power spctrogram for one trial
+
+Sometimes a sub-folder called 'crossspectrum', which contains mat files for each sitepair, named as sites_crosspow_<site1-site2>.mat. This mat file contains a variable named sitepair_crosspow which has the following fields: 
+
+* session: name of session
+* sites: site IDs of pair of sites
+* targets: target areas of site pair
+* trials: (1xntrials) struct containing the trial-wise conditions, raw LFP data, and LFP-LFP cross spectrograms. Instead of the field 'tfs' in site_lfp, it has a field 'csd'. All other fields are same. 
+    * csd: cross power spectrogram between sitepair
+        * label: site IDs of pair of sites
+        * freq: (1xnfreq) center of freq bins
+        * time: (1xnumtoi) center of time bins
+        * powspctrm: (2xnfreqxnumtoi) LFP power spctrogram for both sites for one trial
+        * crsspctrm: (1xnfreqxnumtoi) LFP cross spctrogram between sites for one trial        
+    
+
+
+

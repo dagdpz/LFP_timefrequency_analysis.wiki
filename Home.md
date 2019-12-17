@@ -313,7 +313,7 @@ Examples (use any one):
 
 ***
 
-**`lfp_tfa_cfg.compare.reach_spaces`** - reach space to be included for analysis. This field should be nan or a cell array that contain only values 'R', 'L' or inf.
+**`lfp_tfa_cfg.compare.reach_spaces`** - reach space to be included for analysis. This field should be inf or a cell array that contain only values 'R', 'L'.
 
  Examples:
  
@@ -335,14 +335,14 @@ Examples (use any one):
 
 ***
 
-**`lfp_tfa_cfg.compare.perturbations`** - perturbations to be included in the analysis. This field should be nan, 0, 1 or [0, 1]
+**`lfp_tfa_cfg.compare.perturbations`** - perturbations to be included in the analysis. This field should be inf, 0, 1 or [0, 1]
 
  Examples (use any one):
 
         lfp_tfa_cfg.compare.perturbations = 0; % analyse only pre-injection trials
         lfp_tfa_cfg.compare.perturbations = 1; % analyse only post-injection trials
         lfp_tfa_cfg.compare.perturbations = [0, 1]; % consider the pre-injection and post-injection trials separately
-        lfp_tfa_cfg.compare.perturbations = nan; % combine the trials with any perturbation value 
+        lfp_tfa_cfg.compare.perturbations = inf; % combine the trials with any perturbation value 
 
 ***
 

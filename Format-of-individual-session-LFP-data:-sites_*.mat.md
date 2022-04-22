@@ -37,7 +37,7 @@ ans =
            completed: 0
              cue_pos: NaN
            cue_shape: NaN
-              states: [1 2 3 6 8 19 50 62 63 90 98]
+              states: [1 2 3 6 8 19 50 62 63 90 98] % "special states" added to "standard states": 
          TDT_LFPx_SR: 1.0173e+03
      TDT_LFPx_tStart: -0.5574 % relative to state 2
              dataset: 31

@@ -1,3 +1,5 @@
+The origin: https://github.com/dagdpz/spike_analysis
+
 ``` matlab
 load('Y:\Projects\PPC_pulv_eye_hand\ephys\MIP_dPul_inj_working_post_sfn_SF\sites_Linus_20170622.mat')
 
@@ -18,16 +20,16 @@ sites(1).trial(1)
 
 ans = 
 
-                type: 4
-            effector: 4
-          reach_hand: 2
+                type: 4 % -> monkeypsych types
+            effector: 4 % -> monkeypsych 
+          reach_hand: 2 % -> monkeypsych 
               choice: 1
              success: 0
-             fix_pos: 0.0000 - 6.0000i
-             tar_pos: 12.2567 + 4.2846i
-    trial_onset_time: 0.1160
-           time_axis: [1x559 single]
-        states_onset: [-0.5570 0 0.7003 1.6839 2.0002 2.5168 2.5337 NaN NaN 2.5168 5.2287]
+             fix_pos: 0.0000 - 6.0000i % x and y
+             tar_pos: 12.2567 + 4.2846i % x and y
+    trial_onset_time: 0.1160 % onset of state 2 relative to the start of the monkeypsych run
+           time_axis: [1x559 single] % for eye position
+        states_onset: [-0.5570 0 0.7003 1.6839 2.0002 2.5168 2.5337 NaN NaN 2.5168 5.2287] % relative to state 2
                 date: 20170622
                block: 1
                  run: 1
@@ -37,9 +39,9 @@ ans =
            cue_shape: NaN
               states: [1 2 3 6 8 19 50 62 63 90 98]
          TDT_LFPx_SR: 1.0173e+03
-     TDT_LFPx_tStart: -0.5574
+     TDT_LFPx_tStart: -0.5574 % relative to state 2
              dataset: 31
         perturbation: 0
-                 LFP: [1x5433 single]
+                 LFP: [1x5433 single] % on timeaxis starting with TDT_LFPx_tStart, relative to state 2
 
 ```

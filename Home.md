@@ -1,6 +1,7 @@
+# LFP time frequency analysis 
 Welcome to the LFP_timefrequency_analysis wiki!
 
-# LFP time frequency analysis 
+
 ***
 
 This document walks through the procedure for running the time frequency analysis pipeline for LFP. Two steps are required for running the LFP time frequency analysis:

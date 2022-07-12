@@ -1,5 +1,7 @@
 The origin of these files: https://github.com/dagdpz/spike_analysis
 
+see [lfp_tfa_global_define_states](https://github.com/dagdpz/LFP_timefrequency_analysis/blob/master/lfp_tfa_global_define_states.m)
+
 ``` matlab
 load('Y:\Projects\PPC_pulv_eye_hand\ephys\MIP_dPul_inj_working_post_sfn_SF\sites_Linus_20170622.mat')
 
@@ -31,7 +33,6 @@ ans =
            time_axis: [1x559 single] % for eye position [NOT USED]
         states_onset: [-0.5570 0 0.7003 1.6839 2.0002 2.5168 2.5337 NaN NaN 2.5168 5.2287] % relative to state 2
               states: [1 2 3 6 8 19 50 62 63 90 98] % "special states" added to "standard states": , state 6 is cue on, need any trial start and trial end, as defined in settings
-see [lfp_tfa_global_define_states](https://github.com/dagdpz/LFP_timefrequency_analysis/blob/master/lfp_tfa_global_define_states.m)
                 date: 20170622
                block: 1
                  run: 1

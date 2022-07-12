@@ -12,7 +12,7 @@ sites =
 1x9 struct array with fields:
 
     site_ID
-    target
+    target % e.g. LIP_l, LIP_r
     grid_x
     grid_y
     electrode_depth

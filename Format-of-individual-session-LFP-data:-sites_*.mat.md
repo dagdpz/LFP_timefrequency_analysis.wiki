@@ -30,7 +30,8 @@ ans =
     trial_onset_time: 0.1160 % onset of state 2 relative to the start of the monkeypsych run [Lukas test]
            time_axis: [1x559 single] % for eye position [NOT USED]
         states_onset: [-0.5570 0 0.7003 1.6839 2.0002 2.5168 2.5337 NaN NaN 2.5168 5.2287] % relative to state 2
-              states: [1 2 3 6 8 19 50 62 63 90 98] % "special states" added to "standard states": , state 6 is cue on, need any trial start and trial end, as defined in settings, see https://github.com/dagdpz/LFP_timefrequency_analysis/blob/master/lfp_tfa_global_define_states.m
+              states: [1 2 3 6 8 19 50 62 63 90 98] % "special states" added to "standard states": , state 6 is cue on, need any trial start and trial end, as defined in settings
+see [lfp_tfa_global_define_states](https://github.com/dagdpz/LFP_timefrequency_analysis/blob/master/lfp_tfa_global_define_states.m)
                 date: 20170622
                block: 1
                  run: 1
